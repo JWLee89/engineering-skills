@@ -7,7 +7,7 @@ Copy for Phase 4 of [workflow.md](../workflow.md). Default path: `code-review-PR
 
 **PR:** <url>
 **Branch:** `<head>` → `<base>`
-**Head SHA reviewed:** `<headRefOid>`
+**Head SHA reviewed:** `<headRefOid>` (re-review: reviewed range `<prev-sha>..<headRefOid>`)
 **Work items:** <keys + links>
 **Reviewer persona:** Senior engineer — rigorous, kind, respectful (/code-review)
 **Verdict (draft):** Request changes | Approve with nits | Approve
@@ -27,6 +27,11 @@ Copy for Phase 4 of [workflow.md](../workflow.md). Default path: `code-review-PR
 - Docs: …
 - CI: n/a / pending (run URL) / pass/fail + check names — on the head SHA
 - Independence: fresh context / **not independent** (reason)
+
+## Prior findings (re-review only)
+| Finding | Status | Proof |
+|---------|--------|-------|
+| `<B1 title>` | Closed / Open | `<commit link + evidence>` |
 
 ## Files reviewed
 | Path | Status |

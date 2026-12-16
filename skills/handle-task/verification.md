@@ -1,7 +1,7 @@
 # Verification
 
 Delegate for `/handle-task` Phase 8. Run **after** [spec-adherence.md](spec-adherence.md)
-matrix is clean or gaps acknowledged.
+matrix is clean or gaps validly deferred ([rubric](../code-review/rubric.md#verdict)).
 
 **Mandatory:** [agentic validation](#agentic-validation-always-required) — the agent runs
 commands and attaches **strong evidence**; never “please run tests locally” as the only proof.
@@ -35,7 +35,7 @@ For each proof, capture **at least one** of:
 | **Mutation / break-it** | Scoped mutation score or survivor count, **or** the break-it table when no tool is configured; note tests added for survivors ([mutation-testing.md](mutation-testing.md)) |
 | **Smoke / script** | Command + stdout snippet showing success or key assertion |
 | **Integration** | Parametrized test node ids or case names that passed |
-| **CI** | Workflow name + run URL (after push); link in PR body. A required job that is skipped or neutral is not green |
+| **CI** | Workflow name + run URL (after push); link in PR body. A required job that is skipped or neutral is not green unless its path filter explains it |
 
 Also record when applicable:
 
@@ -144,7 +144,7 @@ Details: [engineering-rubric.md](engineering-rubric.md) · [design-tradeoffs.md]
 Many repos report **patch coverage** (lines touched in the PR that tests execute). Treat a
 **Codecov (or equivalent) patch report with uncovered lines on the PR diff** as a gate before
 `gh pr ready` — not only “project coverage” green. Patch % does **not** prove tests would fail on
-logic bugs; pair with mutation testing when configured ([mutation-testing.md](mutation-testing.md)).
+logic bugs; pair with mutation or the break-it check ([mutation-testing.md](mutation-testing.md)).
 
 ```
 - [ ] Run the same coverage command CI uses (see verify.commands / Makefile / CI workflow)

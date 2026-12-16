@@ -6,7 +6,7 @@ changes. **SSOT** for test *effectiveness* — whether tests would fail when beh
 **Priority (this workflow):**
 
 1. **Bug detection** — tests catch realistic faults in changed code.
-2. **Mutation testing** — when configured, survivors drive test improvements.
+2. **Mutation testing** — tool when configured, otherwise the [break-it check](#break-it-check-no-mutation-tool); survivors drive test improvements.
 3. **Coverage metrics** — line/patch coverage supports (1) but does not replace it.
 
 Further reading:
@@ -118,7 +118,7 @@ ______________________________________________________________________
 
 | Mistake | Fix |
 | ------- | --- |
-| Treating green coverage as “tests are good” | Run mutation on changed modules when configured |
+| Treating green coverage as “tests are good” | Run mutation (or break-it) on changed modules |
 | Killing mutants by weakening assertions | Strengthen outcome checks |
 | Full-repo mutation every slice | Scope to diff + config |
 | Ignoring survived mutants on critical paths | Add tests or document equivalent |

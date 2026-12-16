@@ -115,10 +115,12 @@ ______________________________________________________________________
 
 | Verdict | When |
 | ------- | ---- |
-| **Request changes** | Any Blocker, any Major not fixed or validly deferred, or Verification notes not run at the head SHA |
-| **Approve with nits** | Only Minor/Question remain; Verification notes run at the head SHA |
-| **Approve** | No findings above Minor/Question; Verification notes run at the head SHA |
+| **Request changes** | Any Blocker, any Major not fixed or validly deferred, or verification neither run at the head SHA nor waived |
+| **Approve with nits** | No Blocker; each Major fixed or validly deferred; verification run at the head SHA or waived |
+| **Approve** | Only Minor/Question remain; verification run at the head SHA or waived |
 
+**Verification waived** = docs-only PR (no executable code, config, or test change), or explicit user
+approval recorded in the draft ([workflow Phase 3](workflow.md#phase-3-apply-the-rubric)).
 **Valid deferral** = the user approved it this session **and** the draft links a follow-up work-item
 key. Acknowledgement alone does not count. Blockers are fixed, not deferred, except by that same
 approval. The user may re-grade a finding in the Phase 4 draft with a recorded reason.

@@ -23,7 +23,7 @@ Derive tests from todo **acceptance criteria** and spec scenarios:
 when it fails on the **behavioral assertion** (expected vs actual) — not an import, collection,
 name, or attribute error; add a minimal stub so the assertion itself fails.
 
-**Coverage bar:** non-trivial logic needs more than one meaningful case. Parameterized suites count as rigorous when rows map to **branches, error codes, or real-world scenarios** — not three obvious permutations of the same success path. High coverage without fault detection is not enough — see [mutation-testing.md](mutation-testing.md) in Phase 8 when configured.
+**Coverage bar:** non-trivial logic needs more than one meaningful case. Parameterized suites count as rigorous when rows map to **branches, error codes, or real-world scenarios** — not three obvious permutations of the same success path. High coverage without fault detection is not enough — see [mutation-testing.md](mutation-testing.md) in Phase 8 (tool, or break-it check).
 
 **Bugs:** failing repro test before fix (Prove-It). It must fail at the base commit and pass at
 head — record both result lines and the base SHA in the evidence bundle.

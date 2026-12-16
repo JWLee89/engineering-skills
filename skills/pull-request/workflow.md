@@ -230,10 +230,12 @@ ______________________________________________________________________
   fixed or validly deferred ([rubric](../code-review/rubric.md#verdict))
 - Author verification checkboxes done with strong evidence (not placeholders); CI-only
   items have run URLs when available
-- **Evidence SHA == head SHA** (`gh pr view <n> --json headRefOid`; [freshness](../handle-task/verification.md#evidence-freshness))
-- Required CI workflows green **on the head SHA** — none skipped or neutral (URLs in body)
+- **Evidence SHA == head SHA** (`gh pr view <n> --json headRefOid`; [freshness](../handle-task/verification.md#evidence-freshness)) —
+  doc-only commits since that SHA excepted
+- Required CI workflows green **on the head SHA** (URLs in body); a skipped required job is accepted
+  only when its path filter explains it — note why in the body
 - No unresolved merge conflicts
-- Blocking review feedback addressed (or explicitly deferred with user ack)
+- Blocking review feedback addressed (or validly deferred — [rubric](../code-review/rubric.md#verdict))
 - Author self-review ([../engineering-rubric.md](../handle-task/engineering-rubric.md)): no blockers (deep `/code-review`
   tracked separately above for `/handle-task` callers)
 

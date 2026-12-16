@@ -148,7 +148,9 @@ code, and counts under **Verification notes**. Also:
 - Run the break-it check on the 1–3 highest-risk changed branches when no mutation results exist
 - Build **Test traceability** from the fetched work item's DoD and Verification plan, not the PR body
 
-An author evidence claim that does not reproduce, or a surviving fault, is a **Blocker**.
+An author evidence claim that does not reproduce, or a surviving fault, is a **Blocker**. A setup or
+environment failure (head not fetched, missing dependencies) is **Not run — <why>**, not a failed
+reproduction; clean up with `git worktree remove <tmp>`.
 "Not run" is allowed only for docs-only PRs or with explicit user approval. Green tests alone never
 approve a PR; the rubric still applies.
 
@@ -156,7 +158,8 @@ approve a PR; the rubric still applies.
 real call path, and where feasible reproduce it with a failing test or command in a scratch worktree
 (no commits). Label it **Confirmed** (reproduced) or **Plausible** (traced, not reproduced; state what
 would confirm it). Drop it if refuted. Use a fresh-context subagent when available. A Plausible
-correctness finding keeps its severity.
+correctness finding keeps its severity until the author supplies a repro or evidence the reviewer
+accepts, or the user re-grades it in Phase 4.
 
 Cross-check [../engineering-rubric.md](../handle-task/engineering-rubric.md) but **do not** skip rubric sections here.
 
@@ -215,18 +218,20 @@ branch). The gate is **mandatory** before `gh pr ready`:
 0. **Independent context** — run the review in a fresh subagent or new session given only the PR URL
    and repo path (no spec, plan, task memory, or chat summary). The author session relays the draft
    unedited; severity changes only at the user's Phase 4 approval. If no fresh context exists, say so
-   and record "review not independent" under **Context used**; the user should run `/code-review` in a
-   new session before `gh pr ready`.
+   and record "review not independent" under **Context used**. The gate then stays **open** until the
+   user runs `/code-review` in a new session or explicitly accepts the non-independent review.
 1. Full rubric → draft markdown → user approves draft
 2. **Blockers** fixed (fix, or valid deferral per [rubric.md](rubric.md#verdict)), then re-review per
    [Reviewed SHA](#reviewed-sha)
-3. Then continue **`/pull-request`** Phase 10 (CI, author self-review, ready)
+3. Then continue **`/pull-request`** ready gate (Phase 7: CI, author self-review, ready)
 
 ### Reviewed SHA
 
 An approval covers only the recorded head SHA. When any non-doc file changes afterward, run a new
 review over `git diff <reviewed-sha>..HEAD` with the full rubric on changed hunks, and list each
-earlier finding as **Closed** (commit link + proof) or **Open**. Repeat until reviewed SHA == head SHA.
+earlier finding as **Closed** (commit link + proof) or **Open**. If the reviewed SHA is no longer an
+ancestor of HEAD (rebase, force-push) or base was merged in, review the full PR diff instead and carry
+earlier findings forward by title. Repeat until reviewed SHA == head SHA.
 `/pull-request` Phase 7 checks this.
 
 Do not skip because Phase 8 tests passed — `/code-review` catches design, test-gap, and spec issues.
