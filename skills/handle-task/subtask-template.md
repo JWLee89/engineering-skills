@@ -84,7 +84,9 @@ acceptance outcome. State the git branch explicitly: `{CHILD-KEY}`.>
 
 ## Verification plan
 
-<Executable checks for this slice — map each DoD item to a command or manual step.>
+<Verification plan block from create-ticket/ticket-template.md, scoped to this slice —
+requirement traceability with Fails if…, consumers & references, edge cases. Must pass
+review-ticket quality-gate check 5.>
 ```
 
 ### Summary line pattern
@@ -124,7 +126,8 @@ After creating children, rewrite the parent description to include:
 1. **Background** — coordination role, end-state summary
 2. **Subtask table** — order, key, scope, branch, depends-on column
 3. **DoD (parent)** — all children merged + aggregate acceptance
-4. **Verification plan** — rollup from children
+4. **Verification plan** — rollup from children: every parent requirement row, consumer
+   contract, and edge case names the child key that proves it; none left unowned
 5. Explicit note: **implement on child keys only**
 
 Add a parent comment with merge order and local plan path.

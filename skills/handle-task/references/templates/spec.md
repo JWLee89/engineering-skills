@@ -63,6 +63,7 @@ ______________________________________________________________________
 
 ## Testing strategy
 
+- Ticket **Verification plan** — every traceability row, consumer contract, and edge case maps to a test below; deferring one requires user approval and a ticket update ([spec-adherence.md](../../spec-adherence.md#non-negotiables))
 - Unit / isolation: `tests/unit/...` — **feature gate** per slice ([feature-gating.md](../../feature-gating.md))
 - Integration: note CI-only deps if any
 - Manual / smoke: ...
