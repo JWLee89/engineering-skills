@@ -39,6 +39,8 @@ Catch shortcuts over core business requirements, success criteria, and **non-neg
    - Are **negative paths** covered (skip when should skip, reject when should reject)?
    - Do tests use **production path** (real config, enums, loaders) not parallel fake constants?
    - Does any spec **testing strategy row** lack a unit or CI scenario?
+   - Would each test fail on the wrong behavior named in the ticket's **Fails if…** column?
+   - Are the ticket's **consumer contracts** exercised through the interface consumers actually use?
    - Were **boundaries / Never** rules violated?
 
 5. **Report to user** when any Blocker or Gap exists:
@@ -58,6 +60,10 @@ Treat as **Blocker** if missing:
 
 - Spec **Boundaries → Never** and **Out of scope** violations
 - Ticket **DoD** items marked in scope
+- Ticket **Verification plan** rows — requirement traceability, consumer contracts, edge cases
+  ([check 5](../review-ticket/quality-gate.md#verification-plan-rubric-check-5)). A spec cannot
+  reclassify one as **Deferred**: that needs explicit user approval **and** the ticket updated
+  (row moved to Out of scope with a follow-up key)
 - User-stated non-negotiables from spec approval (assumptions they did *not* correct)
 - Regressions on existing behavior the spec says must be preserved
 

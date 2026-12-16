@@ -23,7 +23,7 @@
 | `/handle-task` | Ticket → spec → plan → implement → verify |
 | `/pull-request` | PR create/update, CI, conflicts, ready |
 | `/create-ticket` | Draft + create tracker issue |
-| `/review-ticket` | Four-point ticket gate, backfill, split |
+| `/review-ticket` | Five-point ticket gate, backfill, split |
 | `/code-review` | Deep PR review (mandatory handle-task Phase 9b before ready) |
 | `/update-skills` | Add or modify catalog skills (intent gate before edits) |
 

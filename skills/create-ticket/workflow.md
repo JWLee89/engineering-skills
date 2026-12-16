@@ -45,9 +45,12 @@ Before drafting, confirm you can answer:
 
 - What is the task, in one sentence a non-engineer could repeat?
 - Which repo / module / files are involved?
-- What does "done" look like (observable)?
+- What does "done" look like (observable)? Which business rules must hold beyond the DoD?
 - What is explicitly **not** in scope?
 - Which prior tickets or decisions constrain this one?
+- Who uses the result (team, service, external integrator) and through which interface?
+- Which existing code, upstream spec, or third-party repo defines correct behavior — or none?
+- Which edge cases and failure modes matter, and what should happen in each?
 
 If any answer is missing, **ask clarifying questions** now — do not draft on assumptions.
 Record confirmed assumptions for the draft.
@@ -68,13 +71,16 @@ Build from [ticket-template.md](ticket-template.md). Required sections:
 2. **Description** — **layman terms**, for agents and humans. State git branch `{TICKET-KEY}`.
 3. **Scope** — in / out of scope table.
 4. **DoD** — testable checklist; PR merged to `git.pr_target`.
-5. **Verification plan** — executable steps; each DoD item → command, CI workflow, or manual check.
+5. **Verification plan** — traceability table, consumers & references, edge cases
+   ([quality gate check 5](../review-ticket/quality-gate.md#verification-plan-rubric-check-5)).
 
 ### Drafting rules
 
 - Write **Description** so a new onboarder understands the task without prior context.
-- **Verification plan** must be executable (mirror PR verification style in
-  [../handle-task/references/templates/verification-pr-body.md](../handle-task/references/templates/verification-pr-body.md)).
+- **Verification plan** must pass [check 5](../review-ticket/quality-gate.md#verification-plan-rubric-check-5):
+  every requirement traced to an executable check with **Fails if…**. Keep the Steps run /
+  Test plan subsections in PR verification style
+  ([../handle-task/references/templates/verification-pr-body.md](../handle-task/references/templates/verification-pr-body.md)).
 - Cite source tickets by link — do not copy entire bodies.
 - Do **not** invent ticket keys, branch names, or assignees.
 
@@ -108,7 +114,7 @@ ______________________________________________________________________
 Run **`/review-ticket`** on the new key — or execute
 [../review-ticket/workflow.md](../review-ticket/workflow.md) Phases 2–4 inline.
 
-Mandatory four-point gate: [../review-ticket/quality-gate.md](../review-ticket/quality-gate.md).
+Mandatory five-point gate: [../review-ticket/quality-gate.md](../review-ticket/quality-gate.md).
 
 - All pass → Phase 6 output.
 - Scope too big → Phase 5.
@@ -140,7 +146,7 @@ ______________________________________________________________________
 ## Output to user
 
 - New ticket key + URL.
-- Quality review table (4 rows).
+- Quality review table (5 rows).
 - Open clarifying questions (if any).
 - Suggested next step: `/handle-task {NEW-KEY}`.
 
@@ -152,6 +158,7 @@ ______________________________________________________________________
 | ------- | --- |
 | Drafting on thin context | Phase 1 sufficiency check |
 | Missing Description or Verification plan | Required sections in Phase 2 |
+| Verification plan that restates the DoD as checkboxes | Traceability rows with **Fails if…** (check 5) |
 | Skipping review after create | Phase 4 mandatory |
 | Hard-coded tracker APIs in this workflow | Use [../issue-tracker-adapters.md](../handle-task/issue-tracker-adapters.md) |
 | Synthetic sub-task branch names | Real ticket keys only |

@@ -1,6 +1,6 @@
 ---
 name: review-ticket
-version: "1.0.0"
+version: "1.1.0"
 domain: workflow
 role: analyst
 scope: issue-tracker
@@ -13,7 +13,7 @@ related-skills:
   - create-ticket
 description: >-
   Review and improve existing tracker tickets for onboarder-readability, scope,
-  background, and definition of done. Runs the four-point quality gate, asks
+  background, definition of done, and verification plan rigor. Runs the five-point quality gate, asks
   clarifying questions, backfills descriptions, and proposes sub-task splits when
   work is too large. Works with any configured issue tracker or pasted content.
   Use when the user asks to review, improve, or quality-check a ticket, or when
@@ -30,7 +30,7 @@ Load **`.handle-task/project.yaml`** first — schema in
 [../project-config.md](../handle-task/project-config.md).
 
 ```
-LOAD CONFIG → FETCH TICKET → FOUR-POINT REVIEW → [SPLIT?] → BACKFILL → CONFIRM
+LOAD CONFIG → FETCH TICKET → FIVE-POINT REVIEW → [SPLIT?] → BACKFILL → CONFIRM
 ```
 
 ## Load when
@@ -50,11 +50,13 @@ Canonical path: `skills/review-ticket/`. Install: repo root `./scripts/install-s
 
 1. **Fetch** the ticket via the issue tracker adapter
    ([../issue-tracker-adapters.md](../handle-task/issue-tracker-adapters.md)) or user-pasted content.
-2. **Review** against the four-point quality gate ([quality-gate.md](quality-gate.md)):
+2. **Review** against the five-point quality gate ([quality-gate.md](quality-gate.md)):
    - Enough background for the assignee?
    - Well-defined scope? (too big → propose sub-tasks)
    - Definition of done and required steps clear?
    - Can a new onboarder complete the task from the ticket alone?
+   - Does the Verification plan trace every DoD item and business rule to a check that fails on
+     the wrong behavior, name consumers and references, and cover edge cases?
 3. **Ask clarifying questions** for any gap — do not guess.
 4. **Backfill** the ticket description (via adapter or user-applied paste).
 5. **Propose splits** when scope is too large — approval-first, real child tickets only
@@ -72,7 +74,7 @@ When invoked standalone, the user provides a ticket key/number or pastes the ful
 
 ## Boundaries
 
-- **Always:** run all four checks; report pass/fail table; preserve required sections
+- **Always:** run all five checks; report pass/fail table; preserve required sections
   when backfilling ([../create-ticket/ticket-template.md](../create-ticket/ticket-template.md)).
 - **Never:** proceed to implementation on a failing ticket; auto-create sub-tasks without approval;
   duplicate quality criteria outside [quality-gate.md](quality-gate.md).
@@ -81,6 +83,6 @@ When invoked standalone, the user provides a ticket key/number or pastes the ful
 ## See also
 
 - [workflow.md](workflow.md) — phase workflow
-- [quality-gate.md](quality-gate.md) — four-point review (single source of truth)
+- [quality-gate.md](quality-gate.md) — five-point review (single source of truth)
 - [../issue-tracker-adapters.md](../handle-task/issue-tracker-adapters.md) — fetch / update by tracker type
 - [../subtask-template.md](../handle-task/subtask-template.md) — sub-task split conventions

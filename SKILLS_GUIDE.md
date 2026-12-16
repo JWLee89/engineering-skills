@@ -12,7 +12,7 @@ Quick reference for agents and humans. **Install:** [README.md](README.md) · **
 | ----- | ------ | ------ | ------- |
 | Handle task | `/handle-task` | [skills/handle-task/](skills/handle-task/) | Ticket → spec → plan → implement → verify → PR |
 | Pull request | `/pull-request` | [skills/pull-request/](skills/pull-request/) | Draft PR, CI, conflicts, ready gate |
-| Review ticket | `/review-ticket` | [skills/review-ticket/](skills/review-ticket/) | Four-point ticket quality gate |
+| Review ticket | `/review-ticket` | [skills/review-ticket/](skills/review-ticket/) | Five-point ticket quality gate (incl. verification plan rigor) |
 | Create ticket | `/create-ticket` | [skills/create-ticket/](skills/create-ticket/) | Draft + create tracker issues |
 | Code review | `/code-review` | [skills/code-review/](skills/code-review/) | Deep PR rubric; draft before post |
 | Update skills | `/update-skills` | [skills/update-skills/](skills/update-skills/) | Rubric-gated add/change skills; PR feedback → SSOT |

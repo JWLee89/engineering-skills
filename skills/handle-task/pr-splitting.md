@@ -109,7 +109,7 @@ Rewrite parent description to:
 - State it is a **coordination / parent** ticket
 - Table of subtasks with links, scope, branch names
 - Parent **DoD** = all subtasks merged + aggregate acceptance
-- Parent **Verification plan** = rollup from subtasks
+- Parent **Verification plan** = rollup from subtasks, each parent row owned by a child ([subtask-template.md](subtask-template.md#parent-ticket-update))
 - Design decisions that apply to all slices
 
 Also `jira_add_comment` with merge order and local spec path.

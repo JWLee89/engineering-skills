@@ -6,7 +6,7 @@
 ```
 Phase 0  Load config
 Phase 1  Fetch ticket
-Phase 2  Four-point quality review
+Phase 2  Five-point quality review
 Phase 3  Split? → propose sub-tasks → approve → create children
 Phase 4  Backfill + confirm
 ```
@@ -44,15 +44,15 @@ Record **assumptions** if the user confirms inferred context.
 
 ______________________________________________________________________
 
-## Phase 2: Four-point quality review
+## Phase 2: Five-point quality review
 
 Run [quality-gate.md](quality-gate.md) against the fetched ticket.
 
 1. Check required sections exist: Background, Description, Scope, DoD, Verification plan.
-2. Score all four checks; produce the reporting table.
+2. Score all five checks; produce the reporting table.
 3. Route failures:
    - Check 2 fail (too big) → Phase 3
-   - Checks 1, 3, 4 fail → Phase 4
+   - Checks 1, 3, 4, 5 fail → Phase 4
    - Missing required sections → Phase 4 (treat as check failure)
 
 If all pass → report ✅ table and suggest `/handle-task {KEY}` if implementation is next.
@@ -81,7 +81,7 @@ ______________________________________________________________________
 When any quality check fails (except unapproved split):
 
 1. **Ask clarifying questions** — numbered, one per gap (see
-   [quality-gate.md#backfill-procedure](quality-gate.md#backfill-procedure-checks-1-3-4-failure)).
+   [quality-gate.md#backfill-procedure](quality-gate.md#backfill-procedure-checks-1-3-4-5-failure)).
 2. On user reply, **rewrite** the ticket body using
    [../create-ticket/ticket-template.md](../create-ticket/ticket-template.md).
 3. **Apply** via tracker adapter (`jira_update_issue`, `gh issue edit`, user paste, etc.).
@@ -93,7 +93,7 @@ ______________________________________________________________________
 ## Output to user
 
 - Ticket key + URL (if available).
-- Four-row quality table with evidence.
+- Five-row quality table with evidence.
 - List of backfills applied or still open.
 - Split proposal (if Phase 3 ran).
 - Suggested next step: `/handle-task {KEY}` or continue refining.
@@ -107,4 +107,5 @@ ______________________________________________________________________
 | Reviewing without fetching latest description | Always fetch via adapter first |
 | Shrinking scope in prose instead of splitting | Phase 3 when too big |
 | Backfill that drops Verification plan | Preserve all required sections |
+| Passing check 5 because a Verification plan section exists | Score each rubric row 5a–5f |
 | Declaring ready with unchecked gaps | User must confirm or accept assumptions |

@@ -1,6 +1,6 @@
 ---
 name: handle-task
-version: "1.1.3"
+version: "1.1.4"
 domain: workflow
 role: orchestrator
 scope: ticket-to-ship
