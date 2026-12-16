@@ -19,11 +19,14 @@ Derive tests from todo **acceptance criteria** and spec scenarios:
 8. Reuse fixtures; one shared valid-input builder in test helpers — extend before parallel inventing
 9. When data **is** the contract (alias maps, golden rows), **iterate the source table** in at least one test
 
-Confirm the test **failed** (or would fail) before production code.
+**Run** the test before production code and record the failing assertion line. RED counts only
+when it fails on the **behavioral assertion** (expected vs actual) — not an import, collection,
+name, or attribute error; add a minimal stub so the assertion itself fails.
 
 **Coverage bar:** non-trivial logic needs more than one meaningful case. Parameterized suites count as rigorous when rows map to **branches, error codes, or real-world scenarios** — not three obvious permutations of the same success path. High coverage without fault detection is not enough — see [mutation-testing.md](mutation-testing.md) in Phase 8 when configured.
 
-**Bugs:** failing repro test before fix (Prove-It).
+**Bugs:** failing repro test before fix (Prove-It). It must fail at the base commit and pass at
+head — record both result lines and the base SHA in the evidence bundle.
 
 ## GREEN — minimal code
 
@@ -49,7 +52,7 @@ Discover from repo config (`verify.commands`, CI workflows, package scripts) —
 | Copy-paste test cases | Table-driven suite — each row must justify its existence |
 | Trivial parameterized rows | Replace with domain-realistic fixtures and boundaries ([design-tradeoffs.md](design-tradeoffs.md#test-design-vs-production-design)) |
 | Tests assert internals not spec behavior | Assert outcomes from acceptance criteria |
-| Mock everything | Prefer production path where feasible |
+| Mock the code under test | Mock only boundaries the requirement does not own ([spec-adherence.md](spec-adherence.md)) |
 | Skip REFACTOR | Duplication compounds |
 | Many tests repeat the same assert for one rule | Named test helper (e.g. preserve raw on failure) + reuse |
 | New code when extend would do | Extend or refactor the existing function |

@@ -30,12 +30,16 @@ ______________________________________________________________________
 
 | Check | What to verify |
 | ----- | -------------- |
-| Defects | Logic, types, races, leaks, off-by-one, null/empty paths |
+| Defects | Logic, types, off-by-one, null/empty/max/malformed inputs |
+| Failure modes | For each changed unit that does I/O, parses external input, mutates persistent state, or gates a decision: what happens when the dependency errors, times out, returns empty/out-of-range, or the write is partial? **Unsafe** = result looks valid, state is left half-written, or a later check is skipped without surfacing an error |
+| Hazard classes | Concurrency (shared state, check-then-act) · numeric (units, rounding, overflow, divide-by-zero, NaN) · time (timezone/DST, clock source, timeouts) · retries and duplicates (idempotency) · resources (closed on every path; bounded memory, queues, loops) |
 | Smells → bugs | Fragile conditionals, swallowed errors, mutable shared state |
 | Origin | **Introduced by this PR** vs **pre-existing** |
 | Spec soundness | Approach coherent given constraints |
 
-**Output:** Repro steps or minimal failing snippet when possible.
+**Output:** Repro steps or minimal failing snippet when possible. The rubric checklist names each
+hazard class the diff touches with a finding or a one-line `n/a — <reason>`; a bare "OK" is not allowed.
+Blocker/Major findings are disproved-or-confirmed before drafting ([workflow Phase 3](../code-review/workflow.md#phase-3-apply-the-rubric)).
 
 ______________________________________________________________________
 
@@ -53,6 +57,12 @@ Apply **Correctness & testing** from [../engineering-rubric.md](../handle-task/e
 
 **Reviewer focus:** Table requirement → test file/name; **gaps**; integration when boundaries crossed.
 Cross-check [../spec-adherence.md](../handle-task/spec-adherence.md) when PR references a spec.
+
+For each ticket Verification-plan row and spec criterion, **read the test body**: it must assert the
+wrong behavior named in **Fails if…**, through the interface consumers use, with the implementing
+code unmocked. Confirm the test would fail: no survivors on those lines in the PR's mutation
+results, or run the [break-it check](../handle-task/mutation-testing.md#break-it-check-no-mutation-tool)
+at the reviewed SHA in a scratch worktree. A test that would not catch the named failure is a **Blocker** gap.
 
 ______________________________________________________________________
 
@@ -96,8 +106,8 @@ ______________________________________________________________________
 
 | Label | Meaning |
 | ----- | ------- |
-| **Blocker** | Must fix — correctness, security, spec violation, missing critical tests |
-| **Major** | Should fix now or track — design debt that hurts next change |
+| **Blocker** | Must fix — any concrete wrong-behavior scenario (wrong output, crash, data loss/corruption, silent error) **regardless of likelihood or diff size**; security; spec violation; missing critical tests |
+| **Major** | Should fix now or track — design/maintainability debt with **no** wrong-behavior scenario |
 | **Minor** | Readability nits, low risk |
 | **Question** | Clarification — not necessarily a defect |
 
@@ -105,8 +115,12 @@ ______________________________________________________________________
 
 | Verdict | When |
 | ------- | ---- |
-| **Request changes** | Any Blocker, or multiple Majors without deferral |
-| **Approve with nits** | No Blockers; Majors acknowledged or fixed |
-| **Approve** | No Blocker/Major |
+| **Request changes** | Any Blocker, any Major not fixed or validly deferred, or Verification notes not run at the head SHA |
+| **Approve with nits** | Only Minor/Question remain; Verification notes run at the head SHA |
+| **Approve** | No findings above Minor/Question; Verification notes run at the head SHA |
+
+**Valid deferral** = the user approved it this session **and** the draft links a follow-up work-item
+key. Acknowledgement alone does not count. Blockers are fixed, not deferred, except by that same
+approval. The user may re-grade a finding in the Phase 4 draft with a recorded reason.
 
 Human merge remains the user's call.

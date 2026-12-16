@@ -37,7 +37,8 @@ ______________________________________________________________________
 | --------- | ------ |
 | `verify.mutation` configured in `.handle-task/project.yaml` | Run scoped mutation on **changed production modules** in Phase 8; re-run after strengthening tests. |
 | User asks for “strong tests” / mutation quality | Read this file; run or propose mutation scoped to the PR diff. |
-| Docs / format-only slice | Skip mutation. |
+| `verify.mutation` unset, behavior changed | Run the [break-it check](#break-it-check-no-mutation-tool) instead — "would fail" without a run is not evidence. |
+| Docs / format-only slice | Skip mutation and break-it. |
 | Full-repo mutation | Only when project config or CI defines it (cost). |
 
 Run **after** scoped unit tests are green ([verification.md](verification.md)). Pair with patch
@@ -72,6 +73,19 @@ ______________________________________________________________________
 6. Record → command, score/summary, commits that addressed survivors (PR Verification section)
 ```
 
+### Break-it check (no mutation tool)
+
+Hand-run mutation for the behavior the ticket and spec depend on. Work in a **clean tree**
+(commit first) or a scratch worktree; never discard uncommitted work to revert.
+
+1. For each ticket **Fails if…** row, plus each changed guard, comparison, or early return on
+   that path: inject one realistic fault (flip the operator, invert or delete the guard, return
+   the empty/default value, skip the call).
+2. Run the mapped test. It must **fail on the behavioral assertion**.
+3. Revert (`git restore <file>`); `git diff --exit-code` must be clean.
+4. Record `file:line | fault | failing test`. A fault no test catches is a **survivor** — same
+   Triage/Fix steps as above.
+
 ### Strengthening tests after survivors
 
 - Assert **observable outcomes** (return values, raised errors, wire shapes, side effects at boundaries).
@@ -93,6 +107,7 @@ ______________________________________________________________________
 | Command | `mutmut run --paths-to-mutate src/foo.py` |
 | Summary | “42 killed, 3 survived → 93%” |
 | Follow-up | “Survivors at `bar.py:88` — added `test_bar_rejects_empty_batch` in `<sha>`” |
+| Break-it | “`bar.py:88` · `>` → `>=` · `test_bar_rejects_boundary` failed as expected” |
 | Gap | “Mutation CI-only; local run skipped — see workflow URL” |
 
 Add **Mutation** row to the evidence bundle in [verification.md](verification.md#agentic-validation-always-required).

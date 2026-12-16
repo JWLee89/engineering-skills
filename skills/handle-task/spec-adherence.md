@@ -39,7 +39,11 @@ Catch shortcuts over core business requirements, success criteria, and **non-neg
    - Are **negative paths** covered (skip when should skip, reject when should reject)?
    - Do tests use **production path** (real config, enums, loaders) not parallel fake constants?
    - Does any spec **testing strategy row** lack a unit or CI scenario?
-   - Would each test fail on the wrong behavior named in the ticket's **Fails if…** column?
+   - Was each test **proved** to fail on the wrong behavior named in the ticket's **Fails if…**
+     column — by mutation score or an executed [break-it check](mutation-testing.md#break-it-check-no-mutation-tool), not by reading it?
+   - Does the in-repo code implementing this row run **unmocked**? A test that patches that code
+     (or its in-repo collaborators) or asserts only on mock calls is a ⚠️ gap for the row. Mocks
+     belong at process, network, or optional-dependency boundaries the row does not own.
    - Are the ticket's **consumer contracts** exercised through the interface consumers actually use?
    - Were **boundaries / Never** rules violated?
 

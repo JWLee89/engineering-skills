@@ -30,16 +30,16 @@ For each proof, capture **at least one** of:
 
 | Evidence type | What to record |
 | ------------- | -------------- |
-| **Test run** | Exact command, exit code, final summary line (e.g. `N passed`, `OK`, `SUCCESS`) |
+| **Test run** | Exact command, exit code, passed/failed/skipped/xfail/deselected counts. Each matrix test id must appear as **passed**; a mapped test that was skipped, xfail, deselected, or not collected is not evidence |
 | **Coverage** | Command + relevant line/branch % or “covers `path/to/module.py`” from report |
-| **Mutation** | Scoped command + mutation score or survivor count; note tests added for survivors ([mutation-testing.md](mutation-testing.md)) |
+| **Mutation / break-it** | Scoped mutation score or survivor count, **or** the break-it table when no tool is configured; note tests added for survivors ([mutation-testing.md](mutation-testing.md)) |
 | **Smoke / script** | Command + stdout snippet showing success or key assertion |
 | **Integration** | Parametrized test node ids or case names that passed |
-| **CI** | Workflow name + run URL (after push); link in PR body |
+| **CI** | Workflow name + run URL (after push); link in PR body. A required job that is skipped or neutral is not green |
 
 Also record when applicable:
 
-- **Commit SHA(s)** — link in PR body: `[short](https://github.com/{owner}/{repo}/commit/{sha})` from `git rev-parse HEAD`
+- **Commit SHA the evidence ran on (required)** — link in PR body: `[short](https://github.com/{owner}/{repo}/commit/{sha})` from `git rev-parse HEAD`
 - **Code pointers** — PR diff `…/pull/{n}/changes#diff-{sha256(path)}R{n}-R{m}` when PR open; else `blob/{sha}/{path}?plain=1#L{n}` for `.md`
 - **Short excerpt** — 3–10 lines of terminal output proving pass (not full logs)
 
@@ -49,10 +49,17 @@ Store summaries in:
 2. **Chat** — concise proof table for the user
 3. **PR body** — [references/templates/verification-pr-body.md](references/templates/verification-pr-body.md) checkboxes checked with evidence inline
 
+### Evidence freshness
+
+Evidence proves only the commit it ran on. Before `gh pr ready`, every Test run, Mutation /
+break-it, and CI row must cite a SHA equal to `gh pr view <n> --json headRefOid`. If a later push
+changed non-doc files, re-run the full `verify.commands`, plus mutation / break-it scoped to files
+changed since that SHA, at head — then refresh the PR body.
+
 ### Proof strength (prefer higher when feasible)
 
 ```
-Strong:  failing RED → GREEN history + isolation gate + mutation (when configured) on changed modules + integration/smoke + lint
+Strong:  failing RED → GREEN history + isolation gate + mutation or break-it on changed modules + integration/smoke + lint
 Good:    scoped pytest/npm with summary + spec matrix ✅
 Weak:    “looks correct” / typecheck only for behavioral change  → do not stop here
 ```
@@ -81,7 +88,8 @@ ______________________________________________________________________
 - [ ] Feature isolation gates re-run where applicable ([feature-gating.md](feature-gating.md))
 - [ ] Agentic validation bundle complete (commands run + evidence recorded)
 - [ ] Scoped tests pass
-- [ ] Mutation testing on changed production code when `verify.mutation` is configured ([mutation-testing.md](mutation-testing.md))
+- [ ] Mutation testing on changed production code — tool when `verify.mutation` is configured, otherwise the break-it check ([mutation-testing.md](mutation-testing.md))
+- [ ] Evidence SHA == head SHA ([freshness](#evidence-freshness))
 - [ ] Lint / typecheck / hooks (verify.hooks)
 - [ ] No local spec files staged
 - [ ] Task memory updated
@@ -127,6 +135,7 @@ configures it.
 - **Table-driven cases** — one test, many inputs; each row must target a distinct branch, error, or realistic scenario ([test-driven-development.md](test-driven-development.md))
 - **External keys** — import from schema registry or shared constants, not duplicated literals
 - **Real-world shape** — fixtures resemble integrator/client payloads; include partial/invalid mixes when validation is in scope
+- **Deterministic** — no wall-clock, unseeded randomness, unordered comparison, shared state, or network. Run new/changed tests 5× (random order if supported) and record N/N passes
 
 Details: [engineering-rubric.md](engineering-rubric.md) · [design-tradeoffs.md](design-tradeoffs.md).
 

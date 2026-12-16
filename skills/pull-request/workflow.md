@@ -165,6 +165,9 @@ ______________________________________________________________________
 FAIL → logs → root cause → minimal fix → commit → push → watch CI
 ```
 
+A job that fails and then passes on re-run is a **defect** (flaky test or race): root-cause and fix,
+or raise it with the user. Never report a re-run-to-green as green.
+
 One logical fix per commit; project `commit.message_format`. No `--no-verify` unless user asks.
 
 ### 5b. Merge conflicts
@@ -195,7 +198,7 @@ Before re-requesting review, apply [../engineering-rubric.md](../handle-task/eng
 2. **Triage:** must-fix (correctness, security, CI) vs nit vs optional
 3. Fix must-fix in focused commits; push; reply with commit SHA / explanation on nits
 4. Update PR body (Review guide focus areas + commit map / Changes made Δ) when behavior or scope changed
-5. Re-run failed verification steps; wait for CI
+5. Re-run verification per [../verification.md](../handle-task/verification.md#evidence-freshness); wait for CI
 
 Repeat until required checks green and blocking comments addressed.
 
@@ -222,11 +225,13 @@ ______________________________________________________________________
 
 **All required before `gh pr ready`:**
 
-- When using **`/handle-task`:** Phase 9b **`/code-review`** completed — draft approved; no
-  **Blockers** (Majors fixed or user-acknowledged)
+- When using **`/handle-task`:** Phase 9b **`/code-review`** completed — draft approved **at the
+  current head SHA** ([Reviewed SHA](../code-review/workflow.md#reviewed-sha)); no **Blockers**; Majors
+  fixed or validly deferred ([rubric](../code-review/rubric.md#verdict))
 - Author verification checkboxes done with strong evidence (not placeholders); CI-only
   items have run URLs when available
-- Required CI workflows green (URLs in body)
+- **Evidence SHA == head SHA** (`gh pr view <n> --json headRefOid`; [freshness](../handle-task/verification.md#evidence-freshness))
+- Required CI workflows green **on the head SHA** — none skipped or neutral (URLs in body)
 - No unresolved merge conflicts
 - Blocking review feedback addressed (or explicitly deferred with user ack)
 - Author self-review ([../engineering-rubric.md](../handle-task/engineering-rubric.md)): no blockers (deep `/code-review`
@@ -255,6 +260,7 @@ ______________________________________________________________________
 | Author verification without command output | [../verification.md](../handle-task/verification.md) evidence bundle |
 | Behavioral PR with no isolation proof | [../feature-gating.md](../handle-task/feature-gating.md) |
 | Huge conflict merge without re-verify | Re-run tests + CI |
+| Evidence, CI, or review on an older SHA than head | Phase 7 head-SHA checks |
 | Ignoring review comments | Phase 5d triage |
 | Duplicate skill folders | Edit only `skills/pull-request/` |
 

@@ -18,7 +18,7 @@ ______________________________________________________________________
 | Check | Action |
 | ----- | ------ |
 | Spec / acceptance | Every success criterion mapped to tests or explicit deferral ([spec-adherence.md](spec-adherence.md)) |
-| TDD order | Behavioral changes: failing test first or co-evolved ([test-driven-development.md](test-driven-development.md)) |
+| TDD order | Behavioral changes: failing test first, run and recorded ([test-driven-development.md](test-driven-development.md#red--failing-test-first)) |
 | Behavior vs implementation | Tests assert outcomes, not internal trivia |
 | Edge / error paths | Cover null, empty, boundaries, and handled failure modes; use **expected-failure** tests where the contract is to throw or return a typed error ([test-driven-development.md](test-driven-development.md)) |
 | Realistic & stress cases | Parameterized/table suites use **domain-realistic** inputs and **robustness** cases (partial records, messy types, batch mixes, boundary magnitudes) — not cosmetic variants of the happy path ([test-driven-development.md](test-driven-development.md)) |
