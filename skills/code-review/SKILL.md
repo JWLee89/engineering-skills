@@ -1,6 +1,6 @@
 ---
 name: code-review
-version: "1.0.0"
+version: "1.1.0"
 domain: quality
 role: reviewer
 scope: pull-request
@@ -72,7 +72,8 @@ main. Be **kind and respectful** — reviews should improve the code while the a
 
 1. **Resolve** the target PR (or ask).
 2. **Gather** PR body, diff, checks, comments, linked work items, docs, and surrounding code.
-3. **Review** using the eight-axis rubric in [rubric.md](rubric.md).
+3. **Review** using the eight-axis rubric in [rubric.md](rubric.md), at a recorded head SHA, with
+   independently executed verification and every changed file accounted for.
 4. **Draft** all findings in markdown ([references/report-template.md](references/report-template.md)) with severity,
    context links (PR lines, work items, documentation), and code excerpts.
 5. **Wait** for explicit user approval of the draft.
@@ -88,7 +89,8 @@ main. Be **kind and respectful** — reviews should improve the code while the a
 
 ## Boundaries
 
-- **Always:** full rubric; draft before post; context on every finding; PR-introduced vs pre-existing for bugs
+- **Always:** full rubric; draft before post; context on every finding; PR-introduced vs pre-existing for bugs;
+  run verification yourself at the head SHA; disprove-or-confirm each Blocker/Major
 - **Never:** merge PR; push without user request; skip draft gate; rely on stale chat context
 - **Ask first:** posting review to the forge; running long integration tests; reviewing a different repo than workspace
 
