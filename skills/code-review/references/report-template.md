@@ -7,6 +7,7 @@ Copy for Phase 4 of [workflow.md](../workflow.md). Default path: `code-review-PR
 
 **PR:** <url>
 **Branch:** `<head>` → `<base>`
+**Head SHA reviewed:** `<headRefOid>` (re-review: reviewed range `<prev-sha>..<headRefOid>`)
 **Work items:** <keys + links>
 **Reviewer persona:** Senior engineer — rigorous, kind, respectful (/code-review)
 **Verdict (draft):** Request changes | Approve with nits | Approve
@@ -24,7 +25,22 @@ Copy for Phase 4 of [workflow.md](../workflow.md). Default path: `code-review-PR
 - PR description (+ gaps)
 - Work items: …
 - Docs: …
-- CI: n/a / pending (run URL) / pass/fail + check names
+- CI: n/a / pending (run URL) / pass/fail + check names — on the head SHA
+- Independence: fresh context / **not independent** (reason)
+
+## Prior findings (re-review only)
+| Finding | Status | Proof |
+|---------|--------|-------|
+| `<B1 title>` | Closed / Open | `<commit link + evidence>` |
+
+## Files reviewed
+| Path | Status |
+|------|--------|
+| `<path from gh pr diff --name-only>` | reviewed / excluded — generated · lockfile · vendored |
+
+## Impact (changed contracts → consumers)
+| Changed symbol / contract | Call site or consumer | Assumption | Still holds? |
+|---------------------------|-----------------------|------------|--------------|
 
 ## Findings
 
@@ -32,6 +48,7 @@ Copy for Phase 4 of [workflow.md](../workflow.md). Default path: `code-review-PR
 #### B1. <title> (Axis: …)
 **Context:** [PR diff](…) · [<KEY> DoD: "…"]
 **Issue:** …
+**Confidence:** Confirmed (reproduced) | Plausible (traced — what would confirm it)
 **Evidence:**
 ```<lang>
 <snippet>
@@ -53,11 +70,11 @@ Copy for Phase 4 of [workflow.md](../workflow.md). Default path: `code-review-PR
 | 1 | … | OK/… | … |
 
 ## Test traceability
-| Requirement | Test(s) | Gap? |
-|-------------|---------|------|
+| Requirement | Fails if… (ticket) | Test | Assertion that catches it | Proved to fail? (mutation / break-it) | Gap? |
+|-------------|--------------------|------|---------------------------|----------------------------------------|------|
 
 ## Verification notes
-<commands run, or "not run — reason">
+<SHA, commands, exit codes, counts; skipped/xfail tests on changed code; or "not run — reason" (docs-only or user-approved only)>
 
 ## Pre-existing issues noticed (not blocking unless PR regresses)
 …
