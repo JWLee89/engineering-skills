@@ -39,7 +39,8 @@ and tests.
 
 **Extract on the second use**, not the first — and only when the name adds meaning. Do **not** extract: a single call
 site, a thin wrapper over one built-in, or two things that merely look alike but change for different reasons
-([design-tradeoffs.md](design-tradeoffs.md)).
+([design-tradeoffs.md](design-tradeoffs.md)). A **generic or configurable** abstraction (options, strategies,
+plug-in points) waits for the third real variant; until then, two named functions are simpler.
 
 ## 2. Traps
 
@@ -48,6 +49,7 @@ site, a thin wrapper over one built-in, or two things that merely look alike but
 - Removing error handling, or widening what a guard swallows, to make code cleaner.
 - Optimizing for line count instead of comprehension.
 - Changing a shared contract to fix one caller.
+- Relocating complexity: if a reader still holds the same concepts after the change, it is not simpler.
 
 ## 3. Prove behavior unchanged
 

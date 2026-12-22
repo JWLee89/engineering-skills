@@ -48,8 +48,10 @@ ______________________________________________________________________
 | No unnecessary code | If logic exists upstream (merged PR / lib), call it; do not duplicate tables, skip wiring, or validation layers |
 | Simple production code | Minimalism applies to **production** code, not to skipping edge-case tests |
 
-**Structural remedies:** dispatcher vs conditional chains; move feature logic to owning package;
-reuse canonical helper; split oversized files (~1000+ lines).
+**Structural remedies:** dispatcher or typed model vs conditional chains; move feature logic to owning package;
+reuse canonical helper; separate orchestration from business logic; delete pass-through wrappers; make a
+type boundary explicit so downstream branches disappear; split oversized files (~1000+ lines) — decompose
+**before** adding to one.
 
 **Reference shape:** thin library + immutable data + one exported function + tests that iterate the data and cover edge inputs via tables or parameterized cases.
 
@@ -94,6 +96,17 @@ external field names and shared constants.
 | Registry vs rules | Field registry for SSOT and introspection; **validation explicit** when rules diverge ([design-tradeoffs.md](design-tradeoffs.md)) |
 | Indirection | Avoid generic callbacks/readers where the signature hides which field or alias is read — prefer named helpers |
 | Ship for production | No milestone-only placeholders in code/API; tracker may describe phases ([design-tradeoffs.md](design-tradeoffs.md#production-vs-milestone-wording)) |
+| Reduce, don't relocate | A refactor must cut the concepts a reader holds. Prefer the version where branches, modes, or layers disappear over one that moves the same logic elsewhere |
+| Bolted-on conditionals | A new branch in an unrelated flow, or the same check on the same shape in several places, signals a missing model or dispatcher — fix the structure, not the branch |
+| Explicit boundaries | Question needless optional/any types, casts, and silent fallbacks (defaults that hide an unclear invariant) — make the rule explicit or fail loudly |
+
+**Dependencies** — only what's needed:
+
+| Check | Action |
+| ----- | ------ |
+| New dependency | Standard library or existing code first; a new package needs a stated reason (size, maintenance, license, known vulnerabilities) |
+| Upgrade | One package per change; read the changelog (semver is not a guarantee); green tests before and after |
+| Lockfile | Commit it; review its diff for transitive changes; never hand-edit |
 
 ### 4. Security & data
 

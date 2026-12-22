@@ -122,6 +122,7 @@ ______________________________________________________________________
 ## Phase 3: Apply the rubric
 
 Review at the PR **head SHA** (`headRefOid`) and record it. Run every section in [rubric.md](rubric.md).
+Read the **tests first** — they show intended behavior and coverage gaps before the implementation biases you.
 Keep a **files ledger**: every path from `gh pr diff --name-only` is *reviewed* (hunks read in full) or
 *excluded* (`generated` / `lockfile` / `vendored`). An unreviewed, non-excluded path blocks the verdict.
 For each finding:

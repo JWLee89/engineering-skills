@@ -32,6 +32,13 @@ INTAKE → /review-ticket ✓ → SPECIFY → SPEC ✓ → PLAN → PLAN ✓ →
 
 ## Mandatory gates
 
+Every gate checks the change against one **quality bar**:
+
+1. **Right problem** — solves what the ticket asks, nothing else.
+2. **Correct and proven** — tests catch the failures the ticket names.
+3. **Maintainable** — a new reader can follow it; the structure does not block the next change.
+4. **Only what's needed** — no duplication, dead code, speculative abstraction, or unneeded dependency.
+
 | Gate | When | Source |
 | ---- | ---- | ------ |
 | Ticket quality | Before spec | **`/review-ticket`** — [review-ticket/workflow.md](../review-ticket/workflow.md) |
