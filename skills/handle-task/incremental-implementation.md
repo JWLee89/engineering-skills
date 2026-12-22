@@ -31,7 +31,7 @@ Search codebase first — **do not reinvent the wheel.**
 | Close fit but **stricter semantics** (e.g. bounded positive number vs generic parse) | Add a **new named helper**; do not silently change the old helper’s contract |
 | Value-level vs record-level parsing | Share **value coercion**; keep record/key helpers separate when callers need different missing vs invalid errors |
 | Nothing fits | Add new — log what you searched |
-| Duplicate logic emerging | Refactor existing function for reuse, or extract — only if clarity improves |
+| Duplicate logic emerging | Refactor existing function for reuse, or extract per the [extraction rule](simplification.md#1-checks) |
 | Superseded by new behavior | Delete dead paths, flags, and helpers in the same slice when safe |
 
 ```

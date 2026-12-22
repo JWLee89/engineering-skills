@@ -32,12 +32,14 @@ INTAKE → /review-ticket ✓ → SPECIFY → SPEC ✓ → PLAN → PLAN ✓ →
 
 ## Mandatory gates
 
-Every gate checks the change against one **quality bar**:
+One **quality bar** for the work:
 
 1. **Right problem** — solves what the ticket asks, nothing else.
 2. **Correct and proven** — tests catch the failures the ticket names.
 3. **Maintainable** — a new reader can follow it; the structure does not block the next change.
 4. **Only what's needed** — no duplication, dead code, speculative abstraction, or unneeded dependency.
+
+Ticket, spec, and plan gates check 1 and 4 (scope); simplification, verify, and review gates check all four.
 
 | Gate | When | Source |
 | ---- | ---- | ------ |
@@ -45,7 +47,7 @@ Every gate checks the change against one **quality bar**:
 | Implementation spec | Before plan/code | [specify.md](specify.md) — explicit user approval |
 | Plan + todo | Before branch/code | [plan-and-tasks.md](plan-and-tasks.md) — explicit approval |
 | Feature isolation | Behavioral slices | [feature-gating.md](feature-gating.md) |
-| Simplification pass | End of Phase 5, before verify | [simplification.md](simplification.md) — simplify, deduplicate, named constants, reuse; behavior unchanged |
+| Simplification pass | End of Implement, before Verify | [simplification.md](simplification.md) — simplify, deduplicate, named constants, reuse; behavior unchanged |
 | Agentic verify | Phase 8 | [verification.md](verification.md) — **bug-detecting tests**; patch coverage + [mutation-testing.md](mutation-testing.md) (tool or break-it check) |
 | Deep code review | After draft PR | **`/code-review`** — [code-review/workflow.md](../code-review/workflow.md) |
 | Pull request | Phases 9–10 | **`/pull-request`** — [pull-request/workflow.md](../pull-request/workflow.md) |

@@ -12,7 +12,7 @@ reasoning cost** for the next reader.
 
 | Introduce (name it, document why) | Skip (inline or simplify) |
 | --------------------------------- | ------------------------- |
-| Same rule applied in many places with **identical** semantics and errors | One or few call sites; rules differ by field (nested data, aliases, custom messages) |
+| Same rule applied in 2+ places with **identical** semantics and errors ([extraction rule](simplification.md#1-checks)) | One call site, or look-alikes that change for different reasons; rules differ by field (nested data, aliases, custom messages) |
 | Abstraction **removes** duplicated branches readers must keep in sync | Abstraction **adds** indirection (callbacks, type tags) but still branches per item |
 | Shared type/registry is the **only** place a constant or key list should live | Second registry mirroring the first without a clear consumer |
 | Benefits clearly outweigh extra names/files — record in ADR, PR, or `memory.decisions` | “Framework” for a single validation path or one-off adapter |

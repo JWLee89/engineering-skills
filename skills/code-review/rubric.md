@@ -50,9 +50,11 @@ Apply **Design & boundaries** from [../engineering-rubric.md](../handle-task/eng
 **Reviewer focus:** Does this PR's structure block the next change? Suggest concrete redesign if yes.
 
 Raise these as **Major** with the remedy named ([structural remedies](../handle-task/engineering-rubric.md#2-clarity--maintainability)),
-unless they also cause wrong behavior (then **Blocker**): complexity relocated instead of reduced; a near-duplicate
-of an existing helper; feature logic in a shared module; a silent fallback hiding an unclear invariant; an
-oversized file grown without decomposing; a new dependency or bulk upgrade without justification.
+unless they also cause wrong behavior (then **Blocker**); tag each with the axis it belongs to: complexity relocated
+instead of reduced; a near-duplicate of an existing helper per the
+[extraction rule](../handle-task/simplification.md#1-checks); feature logic in a shared module; a silent fallback
+hiding an unclear invariant; an oversized file grown without decomposing; a new dependency without a stated reason,
+or unrelated upgrades bundled in one change.
 
 ______________________________________________________________________
 
@@ -117,11 +119,11 @@ ______________________________________________________________________
 | **Question** | Clarification — not necessarily a defect |
 
 **Lead with what matters.** Order findings by impact: correctness and security, then structure and missed
-simplifications, then the rest. One structural problem outranks ten nits — group Minor items instead of
-listing each.
+simplifications, then the rest. One structural problem outranks ten nits — group Minor items under one heading,
+each keeping its own context link.
 
-**Honest, not soft.** Never approve without evidence of review. Quantify impact where possible (extra calls,
-ms, bytes, lines). Kindness belongs in the wording, never in the severity.
+**Honest, not soft.** Quantify impact where possible (extra calls, ms, bytes, lines). Kindness belongs in the
+wording, never in the severity.
 
 ## Verdict
 

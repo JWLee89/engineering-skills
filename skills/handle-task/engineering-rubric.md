@@ -39,8 +39,7 @@ ______________________________________________________________________
 | Small functions | Aim for ~15 lines per function body when feasible; extract helpers when a block is hard to follow |
 | Pure by default | Prefer functions that return results from inputs without hidden side effects; mutation only when OOP ownership makes in-place update clearer and **simplifies** data flow for the reader |
 | Reuse | Search first ([incremental-implementation.md](incremental-implementation.md)); call, extend, or refactor existing code before adding parallel implementations |
-| Duplication | One rule in 2+ places (production or tests) becomes one named function — run the [simplification pass](simplification.md) |
-| Named constants | No unexplained or repeated magic numbers/strings in **production**: use the language's standard enum/constant (e.g. HTTP status names) or one shared constant, imported everywhere ([simplification.md](simplification.md#1-checks)) |
+| Named constants | No unexplained or repeated magic numbers/strings in production **or** tests; one name shared by code, fixtures, and asserts ([rule and exemptions](simplification.md#1-checks)) |
 | Minimal diff | Only what the task requires — no “nice to have” helpers, abstractions, or tests outside product boundary |
 | Shrink when safe | Delete unused code, flags, and dead paths in the same change when behavior is superseded |
 | No orphan APIs | Before merge: every new or touched **production** symbol has a **non-test** caller, or delete it (and tests that only existed to lock the orphan) — see [incremental-implementation.md](incremental-implementation.md#dead-code-sweep-refactor) |
@@ -61,7 +60,7 @@ type boundary explicit so downstream branches disappear; split oversized files (
 
 | Situation | Action |
 | --------- | ------ |
-| One **behavioral rule** appears in many places (branches, asserts, setup) | Extract a **named function** whose name states the rule — production helper, test util, or small method on the type that owns the behavior |
+| One **behavioral rule** with identical semantics appears in 2+ places (branches, asserts, setup) — [extraction rule](simplification.md#1-checks) | Extract a **named function** whose name states the rule — production helper, test util, or small method on the type that owns the behavior |
 | Several tests share the same **post-condition** after different inputs | Reuse one assertion helper (e.g. `assert_manufacturer_remains_identical`) or a table-driven suite; pair with a named helper for the **success** path when that clarifies intent (e.g. `assert_manufacturer_normalized_to`) |
 | Reviewer or author asks “why these lines?” | Prefer a named helper over comment-only explanation when the name can carry the contract |
 | Single call site, rule obvious in context | Inline is fine — do not extract for ceremony |
@@ -104,9 +103,9 @@ external field names and shared constants.
 
 | Check | Action |
 | ----- | ------ |
-| New dependency | Standard library or existing code first; a new package needs a stated reason (size, maintenance, license, known vulnerabilities) |
-| Upgrade | One package per change; read the changelog (semver is not a guarantee); green tests before and after |
-| Lockfile | Commit it; review its diff for transitive changes; never hand-edit |
+| New dependency | Standard library or existing code first; a new package needs a stated reason in the PR. Check size, maintenance, license, known vulnerabilities |
+| Upgrade | One package per change (a tightly coupled set, e.g. a framework and its plugins, counts as one); read the changelog (semver is not a guarantee); green tests before and after |
+| Lockfile | Commit it; review its diff for transitive changes and note notable ones in the PR body; never hand-edit |
 
 ### 4. Security & data
 
@@ -145,11 +144,9 @@ When tests or APIs use structured records:
 
 | Problem | Remedy |
 | ------- | ------ |
-| Magic literals in fixtures **and** separate asserts | Named constants; same names in fixture and assert |
 | Copy-pasted tests differing only by input | One parameterized or table-driven test — rows must be **meaningful** (see axis 1) |
 | Same behavioral post-condition asserted many ways | Shared intent-revealing helper in test utils ([Intent-revealing helpers](#intent-revealing-helpers-production-and-tests)) |
 | External keys repeated in fixture, assert, production | Import from the schema registry or shared constants module |
-| Literal status codes, limits, or mode strings in production code | Standard-library enum or shared constant ([simplification.md](simplification.md#1-checks)) |
 
 Legacy aliases → **named resolver** shared by tests and production. Details:
 [documentation-and-adrs.md](documentation-and-adrs.md) · [verification.md](verification.md#test-robustness).
@@ -174,7 +171,7 @@ Before `/pull-request` ready gate:
 - [ ] Core axes 1–5 addressed for this diff
 - [ ] No drive-by refactors outside PR scope
 - [ ] Duplicated logic calls existing helpers
-- [ ] [Simplification pass](simplification.md) done: duplicates extracted, no magic numbers/strings, tests unchanged
+- [ ] [Simplification pass](simplification.md) done: production refactors pass existing tests unmodified; test refactors re-proven with break-it
 - [ ] Repeated behavioral rules use intent-revealing names (production or tests), not copy-pasted asserts/branches
 - [ ] **Positive feedback:** note at least one thing the diff does well (for PR body or self-review)
 - [ ] Invoke **`/code-review`** on the task PR before `gh pr ready` ([SKILL.md](SKILL.md) Phase 9b)
