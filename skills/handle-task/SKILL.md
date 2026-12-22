@@ -1,6 +1,6 @@
 ---
 name: handle-task
-version: "1.1.5"
+version: "1.2.0"
 domain: workflow
 role: orchestrator
 scope: ticket-to-ship
@@ -38,6 +38,7 @@ INTAKE → /review-ticket ✓ → SPECIFY → SPEC ✓ → PLAN → PLAN ✓ →
 | Implementation spec | Before plan/code | [specify.md](specify.md) — explicit user approval |
 | Plan + todo | Before branch/code | [plan-and-tasks.md](plan-and-tasks.md) — explicit approval |
 | Feature isolation | Behavioral slices | [feature-gating.md](feature-gating.md) |
+| Simplification pass | End of Phase 5, before verify | [simplification.md](simplification.md) — simplify, deduplicate, named constants, reuse; behavior unchanged |
 | Agentic verify | Phase 8 | [verification.md](verification.md) — **bug-detecting tests**; patch coverage + [mutation-testing.md](mutation-testing.md) (tool or break-it check) |
 | Deep code review | After draft PR | **`/code-review`** — [code-review/workflow.md](../code-review/workflow.md) |
 | Pull request | Phases 9–10 | **`/pull-request`** — [pull-request/workflow.md](../pull-request/workflow.md) |
@@ -53,7 +54,7 @@ Tracker issues: always **`/review-ticket`** in Phase 1. **Skip** full flow only 
 | Intake | This file, [review-ticket/workflow.md](../review-ticket/workflow.md) | `specify.md`, implement/PR/review workflows |
 | Specify | [specify.md](specify.md) + one [templates.md](templates.md) anchor | Plan, rubric, PR workflows |
 | Plan | [plan-and-tasks.md](plan-and-tasks.md) + plan/todo template anchors | PR/code-review until Phase 9 |
-| Implement | [incremental-implementation.md](incremental-implementation.md), [engineering-rubric.md](engineering-rubric.md), [design-tradeoffs.md](design-tradeoffs.md), slice delegates from todo | Full [code-review/workflow.md](../code-review/workflow.md) |
+| Implement | [incremental-implementation.md](incremental-implementation.md), [engineering-rubric.md](engineering-rubric.md), [design-tradeoffs.md](design-tradeoffs.md), slice delegates from todo; [simplification.md](simplification.md) once slices are green | Full [code-review/workflow.md](../code-review/workflow.md) |
 | Verify | [verification.md](verification.md), [spec-adherence.md](spec-adherence.md), [mutation-testing.md](mutation-testing.md) when `verify.mutation` or user asks | — |
 | Draft PR | [pull-request/workflow.md](../pull-request/workflow.md) Phases 0–4 + [pull-request/references/reviewer-friendly-pr-body.md](../pull-request/references/reviewer-friendly-pr-body.md) | Later PR phases until ready; full rubric until `/code-review` |
 | Deep review | [code-review/workflow.md](../code-review/workflow.md), [code-review/rubric.md](../code-review/rubric.md) | — |
@@ -70,6 +71,7 @@ Optional: `/create-ticket` → [create-ticket/workflow.md](../create-ticket/work
 | Mutation testing / test effectiveness | [mutation-testing.md](mutation-testing.md) |
 | ADRs / external schemas | [documentation-and-adrs.md](documentation-and-adrs.md) |
 | Abstractions & tensions | [design-tradeoffs.md](design-tradeoffs.md) |
+| Simplify / dedupe / constants / reuse | [simplification.md](simplification.md) |
 | Tracker body updates | [issue-tracker-adapters.md](issue-tracker-adapters.md#safe-description-updates-jira--github-body) |
 | Author self-review | [engineering-rubric.md](engineering-rubric.md) ([code-review.md](code-review.md) pointer) |
 | Perf | [performance-optimization.md](performance-optimization.md) |
@@ -92,7 +94,7 @@ Optional: `/create-ticket` → [create-ticket/workflow.md](../create-ticket/work
 2. **Specify** — [specify.md](specify.md); user approves local spec.
 3. **Plan** — [plan-and-tasks.md](plan-and-tasks.md); user approves plan + todo.
 4. **Memory** — concise scratchpad; link spec path.
-5. **Implement** — todo slices + [engineering-rubric.md](engineering-rubric.md).
+5. **Implement** — todo slices + [engineering-rubric.md](engineering-rubric.md); finish with the [simplification pass](simplification.md).
 6. **Verify** — agent runs checks; evidence + spec matrix.
 7. **Draft PR (9a)** — **`/pull-request`** Phases 1–4; no `gh pr ready` yet ([pull-request/workflow.md](../pull-request/workflow.md)).
 8. **Deep review (9b)** — **`/code-review`** on the task PR; user approves draft; fix **Blockers** before ready.

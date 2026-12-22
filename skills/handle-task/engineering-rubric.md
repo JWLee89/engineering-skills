@@ -39,6 +39,8 @@ ______________________________________________________________________
 | Small functions | Aim for ~15 lines per function body when feasible; extract helpers when a block is hard to follow |
 | Pure by default | Prefer functions that return results from inputs without hidden side effects; mutation only when OOP ownership makes in-place update clearer and **simplifies** data flow for the reader |
 | Reuse | Search first ([incremental-implementation.md](incremental-implementation.md)); call, extend, or refactor existing code before adding parallel implementations |
+| Duplication | One rule in 2+ places (production or tests) becomes one named function — run the [simplification pass](simplification.md) |
+| Named constants | No unexplained or repeated magic numbers/strings in **production**: use the language's standard enum/constant (e.g. HTTP status names) or one shared constant, imported everywhere ([simplification.md](simplification.md#1-checks)) |
 | Minimal diff | Only what the task requires — no “nice to have” helpers, abstractions, or tests outside product boundary |
 | Shrink when safe | Delete unused code, flags, and dead paths in the same change when behavior is superseded |
 | No orphan APIs | Before merge: every new or touched **production** symbol has a **non-test** caller, or delete it (and tests that only existed to lock the orphan) — see [incremental-implementation.md](incremental-implementation.md#dead-code-sweep-refactor) |
@@ -134,6 +136,7 @@ When tests or APIs use structured records:
 | Copy-pasted tests differing only by input | One parameterized or table-driven test — rows must be **meaningful** (see axis 1) |
 | Same behavioral post-condition asserted many ways | Shared intent-revealing helper in test utils ([Intent-revealing helpers](#intent-revealing-helpers-production-and-tests)) |
 | External keys repeated in fixture, assert, production | Import from the schema registry or shared constants module |
+| Literal status codes, limits, or mode strings in production code | Standard-library enum or shared constant ([simplification.md](simplification.md#1-checks)) |
 
 Legacy aliases → **named resolver** shared by tests and production. Details:
 [documentation-and-adrs.md](documentation-and-adrs.md) · [verification.md](verification.md#test-robustness).
@@ -158,6 +161,7 @@ Before `/pull-request` ready gate:
 - [ ] Core axes 1–5 addressed for this diff
 - [ ] No drive-by refactors outside PR scope
 - [ ] Duplicated logic calls existing helpers
+- [ ] [Simplification pass](simplification.md) done: duplicates extracted, no magic numbers/strings, tests unchanged
 - [ ] Repeated behavioral rules use intent-revealing names (production or tests), not copy-pasted asserts/branches
 - [ ] **Positive feedback:** note at least one thing the diff does well (for PR body or self-review)
 - [ ] Invoke **`/code-review`** on the task PR before `gh pr ready` ([SKILL.md](SKILL.md) Phase 9b)

@@ -12,7 +12,7 @@
 | 4 | Plan | [plan-and-tasks.md](plan-and-tasks.md) |
 | 5 | Split if too large | [pr-splitting.md](pr-splitting.md) · `/review-ticket` Phase 3 |
 | 6 | Implement | [incremental-implementation.md](incremental-implementation.md) · [engineering-rubric.md](engineering-rubric.md) |
-| 7 | Pre-PR quality | [engineering-rubric.md](engineering-rubric.md) author checklist |
+| 7 | Pre-PR quality | [simplification.md](simplification.md) · [engineering-rubric.md](engineering-rubric.md) author checklist |
 | 8 | Pull request | `/pull-request` draft ([workflow.md](../pull-request/workflow.md) Phases 1–4) |
 | 9 | Review loop | `/code-review` · `/pull-request` review triage (push back when comments are wrong) |
 
@@ -44,7 +44,7 @@ Install (once): `./scripts/install-skills.sh` — symlinks to `~/.cursor/skills/
 | Ticket quality | [review-ticket/quality-gate.md](../review-ticket/quality-gate.md) |
 | Spec + gate | [specify.md](specify.md) |
 | Plan + gate | [plan-and-tasks.md](plan-and-tasks.md) |
-| Implement + author quality | [engineering-rubric.md](engineering-rubric.md) |
+| Implement + author quality | [engineering-rubric.md](engineering-rubric.md) · [simplification.md](simplification.md) |
 | Schema registry vs validation | [design-tradeoffs.md](design-tradeoffs.md) |
 | External schemas / ADRs | [documentation-and-adrs.md](documentation-and-adrs.md) |
 | Deep PR review | [code-review/rubric.md](../code-review/rubric.md) |
