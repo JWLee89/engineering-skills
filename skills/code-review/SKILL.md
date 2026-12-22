@@ -1,6 +1,6 @@
 ---
 name: code-review
-version: "1.1.0"
+version: "1.2.0"
 domain: quality
 role: reviewer
 scope: pull-request
