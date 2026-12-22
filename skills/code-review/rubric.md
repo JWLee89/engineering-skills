@@ -52,7 +52,7 @@ Apply **Design & boundaries** from [../engineering-rubric.md](../handle-task/eng
 Raise these as **Major** with the remedy named ([structural remedies](../handle-task/engineering-rubric.md#2-clarity--maintainability)),
 unless they also cause wrong behavior (then **Blocker**); tag each with the axis it belongs to: complexity relocated
 instead of reduced; a near-duplicate of an existing helper per the
-[extraction rule](../handle-task/simplification.md#1-checks); feature logic in a shared module; a silent fallback
+[extraction rule](../handle-task/simplification.md#extraction-rule); feature logic in a shared module; a silent fallback
 hiding an unclear invariant; an oversized file grown without decomposing; a new dependency without a stated reason,
 or unrelated upgrades bundled in one change.
 

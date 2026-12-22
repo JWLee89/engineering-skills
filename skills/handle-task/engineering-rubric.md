@@ -39,7 +39,7 @@ ______________________________________________________________________
 | Small functions | Aim for ~15 lines per function body when feasible; extract helpers when a block is hard to follow |
 | Pure by default | Prefer functions that return results from inputs without hidden side effects; mutation only when OOP ownership makes in-place update clearer and **simplifies** data flow for the reader |
 | Reuse | Search first ([incremental-implementation.md](incremental-implementation.md)); call, extend, or refactor existing code before adding parallel implementations |
-| Named constants | No unexplained or repeated magic numbers/strings in production **or** tests; one name shared by code, fixtures, and asserts ([rule and exemptions](simplification.md#1-checks)) |
+| Named constants | No unexplained or repeated magic numbers/strings in production **or** tests; one name shared by code, fixtures, and asserts ([rule and exemptions](simplification.md#named-constants)) |
 | Minimal diff | Only what the task requires — no “nice to have” helpers, abstractions, or tests outside product boundary |
 | Shrink when safe | Delete unused code, flags, and dead paths in the same change when behavior is superseded |
 | No orphan APIs | Before merge: every new or touched **production** symbol has a **non-test** caller, or delete it (and tests that only existed to lock the orphan) — see [incremental-implementation.md](incremental-implementation.md#dead-code-sweep-refactor) |
@@ -60,7 +60,7 @@ type boundary explicit so downstream branches disappear; split oversized files (
 
 | Situation | Action |
 | --------- | ------ |
-| One **behavioral rule** with identical semantics appears in 2+ places (branches, asserts, setup) — [extraction rule](simplification.md#1-checks) | Extract a **named function** whose name states the rule — production helper, test util, or small method on the type that owns the behavior |
+| A rule repeated in 2+ places (branches, asserts, setup) that meets the [extraction rule](simplification.md#extraction-rule) | Extract a **named function** whose name states the rule — production helper, test util, or small method on the type that owns the behavior |
 | Several tests share the same **post-condition** after different inputs | Reuse one assertion helper (e.g. `assert_manufacturer_remains_identical`) or a table-driven suite; pair with a named helper for the **success** path when that clarifies intent (e.g. `assert_manufacturer_normalized_to`) |
 | Reviewer or author asks “why these lines?” | Prefer a named helper over comment-only explanation when the name can carry the contract |
 | Single call site, rule obvious in context | Inline is fine — do not extract for ceremony |

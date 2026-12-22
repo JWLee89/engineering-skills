@@ -131,7 +131,7 @@ ______________________________________________________________________
 **necessary, not sufficient** — use [mutation-testing.md](mutation-testing.md) when the project
 configures it.
 
-- **Constants once** — [named constants](engineering-rubric.md#2-clarity--maintainability) shared by code, fixtures, and asserts
+- **Constants once** — [named constants](simplification.md#named-constants) shared by code, fixtures, and asserts
 - **Table-driven cases** — one test, many inputs; each row must target a distinct branch, error, or realistic scenario ([test-driven-development.md](test-driven-development.md))
 - **External keys** — import from schema registry or shared constants, not duplicated literals
 - **Real-world shape** — fixtures resemble integrator/client payloads; include partial/invalid mixes when validation is in scope
