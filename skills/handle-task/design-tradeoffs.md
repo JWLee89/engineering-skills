@@ -1,6 +1,7 @@
 # Design tradeoffs
 
-Delegate for `/handle-task` Phase 7 (implement / refactor) and **`/code-review`**. Use when
+Delegate for `/handle-task` Specify ([architecture strain](#architecture-strain-pre-code)),
+Phase 7 (implement / refactor), and **`/code-review`**. Use when
 choosing abstractions, schema layout, or test shape. SSOT for **when to add a concept** and
 **common tensions** — keep [engineering-rubric.md](engineering-rubric.md) as the quality bar;
 this file is the decision guide.
@@ -66,6 +67,31 @@ dual implementations in production.
 
 Parameterized cases that only vary `1` vs `2` or `"a"` vs `"b"` without domain meaning are
 **insufficient** for non-trivial logic.
+
+## Architecture strain (pre-code)
+
+Use when the spec **Fit** line says `strained`. Decide in Specify; spec approval approves the decision.
+Found during Implement → stop, run these steps, update the spec's **Fit**, **Priorities**, and
+**Strain tradeoffs** lines, and get user approval before continuing.
+
+1. **Priorities come from the user.** Ask the user to rank the business priorities for this change
+   (e.g. delivery date, correctness, maintainability, runtime cost, scope). Cite the ticket when it
+   already ranks them. Do not infer the ranking. Record it in the spec.
+2. **List the tradeoffs before choosing**, for the proposed change only:
+
+   | Option | What changes | Gains | Costs (size, risk, test burden, what it delays) | Serves which priority |
+   | ------ | ------------ | ----- | ----------------------------------------------- | --------------------- |
+   | Fix in scope | | | | |
+   | Seam only — the seam a success criterion needs | | | | |
+   | Refactor first — child ticket ordered before this one | | | | |
+   | Raise only — follow-up ticket | | | | |
+
+   Drop an option only with a one-line reason (e.g. fix exceeds [size limits](pr-splitting.md#size-heuristics)).
+3. **Choose** the option that best serves the top-ranked priority. Name the lower priority it costs.
+4. **Record** the decision in the spec. After plan approval, copy it to `memory.decisions` when
+   configured. **Seam only** and **Raise only** need a follow-up ticket. **Refactor first** needs a
+   [child ticket](pr-splitting.md#pattern-parent-task--child-issues-preferred-over-branch-suffixes);
+   pause this ticket after spec approval until the child merges. Never deepen the strain silently.
 
 ## Common tensions (quick reference)
 

@@ -46,7 +46,7 @@ parallel implementation. Name new abstractions in the plan with rationale
 
 - Link back to approved spec path
 - Verified findings from codebase (not assumptions from the tracker alone)
-- Architecture decisions table (choices with rationale)
+- Architecture decisions table (choices with rationale; rationale cites the spec's user-ranked priorities when recorded; for each change the ticket, decision log, or user names as likely, the existing or spec-approved seam, config key, or named constant that isolates it — no new abstraction for unconfirmed change, per the [extraction rule](simplification.md#extraction-rule))
 - Implementation order (numbered phases)
 - Expected files changed
 - Verification checkpoints with real commands ([verification.md](verification.md))
@@ -77,7 +77,7 @@ Provide:
 
 - Paths to plan and todo files
 - Implementation order (phases at a glance)
-- Estimated slice count and any risks flagged in the plan
+- Estimated slice count, risks flagged in the plan, and likely-to-change items with where each is isolated
 - Verification checkpoints per phase
 
 ### 2. Ask explicitly

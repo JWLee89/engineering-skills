@@ -92,7 +92,8 @@ Every spec must include:
 ### Codebase reading
 
 Before writing, read relevant modules and adjacent patterns in the repo. Record
-**current state** and **expected file changes** in the spec — do not guess from the tracker alone.
+**current state** (with the template's **Fit** line), **requirement coverage**, and **expected file changes** in the spec — do not guess from the tracker alone.
+When **Fit** is strained, follow [architecture strain](design-tradeoffs.md#architecture-strain-pre-code) before the approval gate.
 
 External schemas, abstractions, and test patterns: [design-tradeoffs.md](design-tradeoffs.md) ·
 [engineering-rubric.md](engineering-rubric.md) · [documentation-and-adrs.md](documentation-and-adrs.md) ·
@@ -113,7 +114,8 @@ Run this **after** the spec (or capability map + first module spec) is written.
 Provide:
 
 - Paths to spec files under `{local_specs}`
-- 3–5 bullet highlights (objective, approach, main risks)
+- 3–5 bullet highlights (objective, approach, main risks, **Fit**, requirement coverage)
+- When **Fit** is strained: the user-ranked priorities, the tradeoff table, and the chosen option
 - Numbered assumptions still open
 - Out-of-scope items explicitly deferred
 

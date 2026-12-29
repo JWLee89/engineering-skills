@@ -26,11 +26,19 @@
 - [ ] <testable condition>
 - [ ] <testable condition>
 
+Requirement coverage: <full | partial — closes <criteria>; rest → <follow-up KEY>, listed in Out of scope> (partial requires user approval and a ticket update — [spec-adherence.md](../../spec-adherence.md#non-negotiables))
+
 ---
 
 ## Current state
 
 <Relevant files, data flow, existing behavior — from codebase reading.>
+
+**Fit:** <component / boundary changed; adjacent parts left alone> · <fits | strained — where the structure resists: missing seam, wrong owner, hard-coded assumption, or a success criterion needs heavy setup to test>
+
+<When strained only:>
+**Priorities (user-ranked):** 1. <…> 2. <…> 3. <…> (source: user | ticket)
+**Strain tradeoffs:** <table per [architecture strain](../../design-tradeoffs.md#architecture-strain-pre-code)> → decision: <option>; <follow-up or child KEY, or — for Fix in scope>
 
 ---
 

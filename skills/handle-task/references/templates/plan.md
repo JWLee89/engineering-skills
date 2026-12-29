@@ -14,9 +14,9 @@
 
 ## Architecture decisions
 
-| Decision | Choice | Rationale |
-|----------|--------|-----------|
-| ... | ... | ... |
+| Decision | Choice | Rationale | Likely to change → isolated at |
+|----------|--------|-----------|--------------------------------|
+| ... | ... | ... | <change named by ticket, decision log, or user → existing or spec-approved seam, config key, or named constant; `—` if none> |
 
 ## Implementation order
 
