@@ -114,7 +114,8 @@ Run this **after** the spec (or capability map + first module spec) is written.
 Provide:
 
 - Paths to spec files under `{local_specs}`
-- 3–5 bullet highlights (objective, approach, main risks, **Fit**, requirement coverage)
+- 3–5 bullet highlights (objective, approach, main risks)
+- **Fit** verdict and requirement coverage (`full`, or `partial` + follow-up)
 - When **Fit** is strained: the user-ranked priorities, the tradeoff table, and the chosen option
 - Numbered assumptions still open
 - Out-of-scope items explicitly deferred
@@ -146,7 +147,8 @@ Do **not** proceed until the user gives **explicit confirmation** (e.g. "approve
 **Do not treat as approval:** silence, implied consent, or the agent continuing because
 the task "seems obvious". If the user requests changes, revise the spec and re-prompt.
 
-On approval → proceed to [plan-and-tasks.md](plan-and-tasks.md).
+On approval → proceed to [plan-and-tasks.md](plan-and-tasks.md) (strain decision **Refactor first**: pause
+until the prerequisite merges — [architecture strain](design-tradeoffs.md#architecture-strain-pre-code)).
 
 ______________________________________________________________________
 

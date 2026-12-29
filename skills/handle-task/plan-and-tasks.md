@@ -46,7 +46,7 @@ parallel implementation. Name new abstractions in the plan with rationale
 
 - Link back to approved spec path
 - Verified findings from codebase (not assumptions from the tracker alone)
-- Architecture decisions table (choices with rationale; rationale cites the spec's user-ranked priorities when recorded; for each change the ticket, decision log, or user names as likely, the existing or spec-approved seam, config key, or named constant that isolates it — no new abstraction for unconfirmed change, per the [extraction rule](simplification.md#extraction-rule))
+- Architecture decisions table (choices with rationale; rationale cites the spec's user-ranked priorities when recorded; for each change the ticket, decision log, or user names as likely, the existing or spec-approved seam, config key, or named constant that isolates it — no new abstraction for unconfirmed change, per the [extraction rule](simplification.md#extraction-rule); when none fits, **Fit** is strained — return to Specify)
 - Implementation order (numbered phases)
 - Expected files changed
 - Verification checkpoints with real commands ([verification.md](verification.md))
@@ -110,7 +110,8 @@ ______________________________________________________________________
 ## After plan approval
 
 1. **Committed memory** (when configured) — concise task file + optional status row;
-   mirror todo checklist briefly; link to local spec path; do not paste full spec
+   mirror todo checklist briefly; link to local spec path; do not paste full spec; copy any
+   strain decision from the spec to `memory.decisions`
 2. **Branch** — `git checkout -b <ticket-key>` from `git.default_base`
 3. **Implement** — execute todo via [incremental-implementation.md](incremental-implementation.md)
 4. **Verify each slice** — run checkpoint commands from the plan

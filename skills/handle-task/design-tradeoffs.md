@@ -71,8 +71,6 @@ Parameterized cases that only vary `1` vs `2` or `"a"` vs `"b"` without domain m
 ## Architecture strain (pre-code)
 
 Use when the spec **Fit** line says `strained`. Decide in Specify; spec approval approves the decision.
-Found during Implement → stop, run these steps, update the spec's **Fit**, **Priorities**, and
-**Strain tradeoffs** lines, and get user approval before continuing.
 
 1. **Priorities come from the user.** Ask the user to rank the business priorities for this change
    (e.g. delivery date, correctness, maintainability, runtime cost, scope). Cite the ticket when it
@@ -83,15 +81,26 @@ Found during Implement → stop, run these steps, update the spec's **Fit**, **P
    | ------ | ------------ | ----- | ----------------------------------------------- | --------------------- |
    | Fix in scope | | | | |
    | Seam only — the seam a success criterion needs | | | | |
-   | Refactor first — child ticket ordered before this one | | | | |
+   | Refactor first — prerequisite ticket that **Blocks** this one | | | | |
    | Raise only — follow-up ticket | | | | |
 
    Drop an option only with a one-line reason (e.g. fix exceeds [size limits](pr-splitting.md#size-heuristics)).
 3. **Choose** the option that best serves the top-ranked priority. Name the lower priority it costs.
-4. **Record** the decision in the spec. After plan approval, copy it to `memory.decisions` when
-   configured. **Seam only** and **Raise only** need a follow-up ticket. **Refactor first** needs a
-   [child ticket](pr-splitting.md#pattern-parent-task--child-issues-preferred-over-branch-suffixes);
-   pause this ticket after spec approval until the child merges. Never deepen the strain silently.
+4. **Record** the decision in the spec. Where a ticket key is needed, write `to create on approval`;
+   after spec approval, create the ticket ([tracker operations](pr-splitting.md#tracker-operations))
+   and write its key into the spec before planning. Copy the decision to `memory.decisions` (when
+   configured) after plan approval.
+   - **Seam only**, **Raise only:** follow-up ticket.
+   - **Refactor first:** prerequisite ticket linked with **Blocks** to this one. This ticket keeps its
+     own scope and branch; pause after spec approval and resume planning after the prerequisite merges.
+
+   Never deepen the strain silently.
+
+**Found during Implement:** stop and run steps 1–4. Update the spec's strain lines, the plan's
+Architecture decisions row, and the todo slices; re-run the
+[plan approval gate](plan-and-tasks.md#plan-approval-gate-hard-stop) and copy the decision to
+`memory.decisions` on that approval. **Refactor first:** keep this branch unmerged and rebase it
+after the prerequisite merges.
 
 ## Common tensions (quick reference)
 

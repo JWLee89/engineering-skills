@@ -16,7 +16,7 @@
 
 | Decision | Choice | Rationale | Likely to change → isolated at |
 |----------|--------|-----------|--------------------------------|
-| ... | ... | ... | <change named by ticket, decision log, or user → existing or spec-approved seam, config key, or named constant; `—` if none> |
+| ... | ... | ... | <likely change → where isolated ([rule](../../plan-and-tasks.md#plan-must-include)); `—` if none> |
 
 ## Implementation order
 

@@ -39,7 +39,7 @@ One **quality bar** for the work:
 3. **Maintainable** — a new reader can follow it; the structure does not block the next change.
 4. **Only what's needed** — no duplication, dead code, speculative abstraction, or unneeded dependency.
 
-The ticket gate checks 1 and 4 (scope); spec and plan gates check 1, 4, and 3 for structure only (spec **Fit**, plan likely-to-change column); all later gates check all four.
+The ticket gate checks 1 and 4; spec and plan gates add 3 (structure); later gates check all four.
 
 | Gate | When | Source |
 | ---- | ---- | ------ |
