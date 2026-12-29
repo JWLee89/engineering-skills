@@ -1,6 +1,6 @@
 # Work file template
 
-One file per run: `.software-eng/<slug>.md` ([workflow.md Phase 0](../workflow.md#phase-0-intake)). The brief is the user-owned requirement; the design follows it; the report is appended at the end. Never commit it.
+One file per run: `.software-eng/<slug>.md` ([workflow.md Phase 0](../workflow.md#phase-0-intake)). The brief is the user-owned requirement; the design follows it; the baseline is saved before the first edit; the report is appended at the end. Never commit it.
 
 ## Rules
 
@@ -43,12 +43,23 @@ One file per run: `.software-eng/<slug>.md` ([workflow.md Phase 0](../workflow.m
 ## Design
 
 **Fit:** <component or boundary changed; adjacent parts left alone> · <fits | strained — where>
+**Priorities (user-ranked) · Strain options and decision:** <n/a when Fit fits>
+**Reuse:** <extend `file:symbol` | new — why>
 **Change:** <what changes, where> · **Smallest change:** <why this option; simpler option rejected because …>
 **Boundaries:** <units and their single responsibility; dependency direction>
-**Seams for testing:** <effects and how tests replace them>
-**Regression surface:** <callers and contracts kept; uncovered rows to characterize>
+**Testable by design:** <effects and how tests replace them>
+**Regression surface:** <callers and contracts kept> (uncovered paths are found in Phase 3)
 **Likely to change:** <named change → where isolated | none>
 
 | Slice | Closes rows | Test layer | Verify command |
 | ----- | ----------- | ---------- | -------------- |
+
+## Baseline
+
+**Base SHA:** `<sha>` · **Pre-existing failures:** <ids | none>
+
+| Command | Exit | Pass / fail / skip | Failing ids |
+| ------- | ---- | ------------------ | ----------- |
+
+**Uncovered paths (→ slice 1):** <path — break-it result>
 ```

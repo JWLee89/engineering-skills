@@ -6,14 +6,14 @@ Catch regressions in three steps: record the base state, pin touched behavior th
 
 Before the first production edit:
 
-1. Record `git rev-parse HEAD` and `git status --porcelain`. If tracked files on the touched paths already have changes that are not part of this work, ask the user whether to stash, commit, or treat them as the base.
-2. Run the test commands that cover the touched area and its callers; run the full suite when it fits the session. For each command record the command, exit code, pass / fail / skip counts, and failing test ids.
+1. Record `git rev-parse HEAD` and `git status --porcelain`. If tracked files on the touched paths already have changes that are not part of this work, ask the user to stash or commit them first.
+2. Run the test commands that cover the touched area and its callers; run the full suite when it fits the session. Save each command, exit code, pass / fail / skip counts, and failing test ids in the work file's **Baseline** section. This baseline stays fixed for the whole run.
 3. Report **pre-existing failures** by test id. They are not evidence. Fix one only when it is in scope.
 4. If the environment cannot run the tests, say what is missing and ask the user; do not report the baseline as passed.
 
 ## 2. Characterize uncovered touched behavior
 
-**When:** the design changes code with existing observable behavior on a regression-surface row. At base, run a [break-it check](../../handle-task/mutation-testing.md#break-it-check-no-mutation-tool) on that path. If no test fails, the path is uncovered.
+**When:** the design changes code with existing observable behavior on a regression-surface row. In Phase 3, at base, inject one fault per existing guard, comparison, or return on that path (steps 2–4 of the [break-it check](../../handle-task/mutation-testing.md#break-it-check-no-mutation-tool)), and restore it. If no test fails, the path is uncovered; record it under **Uncovered paths**. Slice 1 writes the tests.
 
 **How:**
 

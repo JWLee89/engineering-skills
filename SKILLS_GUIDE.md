@@ -18,18 +18,18 @@ Quick reference for agents and humans. **Install:** [README.md](README.md) · **
 | Code review | `/code-review` | [skills/code-review/](skills/code-review/) | Deep PR rubric; draft before post |
 | Update skills | `/update-skills` | [skills/update-skills/](skills/update-skills/) | Rubric-gated add/change skills; PR feedback → SSOT |
 
-**Config (every target repo):** `.handle-task/project.yaml` — see [project-config.md](skills/handle-task/project-config.md).
+**Config (handle-task family, every target repo):** `.handle-task/project.yaml` — see [project-config.md](skills/handle-task/project-config.md). `/software-eng` needs none.
 
 ---
 
 ## Decision tree
 
 ```
-Need to ship a tracker issue?
+Need to ship a tracker issue with tracker updates and a PR to ready?
   └─ Yes → /handle-task (full gates)
        └─ No ticket yet? → /create-ticket → /review-ticket → /handle-task
 
-Engineering change from your own requirements, or a work item you only want implemented?
+Engineering change from your own requirements, or a work item you only want implemented (no tracker updates)?
   └─ /software-eng (no tracker, config, or PR needed)
 
 Only opening or fixing a PR?
@@ -42,7 +42,7 @@ PR exists and needs deep review?
   └─ /code-review (mandatory handle-task Phase 9b before gh pr ready)
 
 Trivial one-file fix, no tracker?
-  └─ /software-eng (small size), or skip the flow with a light self-review
+  └─ /software-eng (small size) when behavior changes; skip only for docs, comment, or config edits with no behavior change
 
 Add or change a catalog skill?
   └─ /update-skills (intent approval before edits)
@@ -113,6 +113,7 @@ Domain framework skills (React, Django, etc.) — install separately from catalo
 | Ticket quality | [quality-gate.md](skills/review-ticket/quality-gate.md) |
 | Author implement + self-review | [engineering-rubric.md](skills/handle-task/engineering-rubric.md) |
 | Reviewer deep review | [code-review/rubric.md](skills/code-review/rubric.md) |
+| Regression baseline (base vs head) | [regression-baseline.md](skills/software-eng/references/regression-baseline.md) |
 | PR template sections | [templates.md](skills/handle-task/templates.md) |
 | Reviewer-friendly PR body | [reviewer-friendly-pr-body.md](skills/pull-request/references/reviewer-friendly-pr-body.md) · [PR #8 example](https://github.com/JWLee89/engineering-skills/pull/8) |
 

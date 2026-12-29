@@ -26,7 +26,7 @@ disable-model-invocation: true
 **Invoke:** `/software-eng <request | work-item key, URL, or text>` · **Entry:** [workflow.md](workflow.md) · **Templates:** [references/brief.md](references/brief.md) · **Regressions:** [references/regression-baseline.md](references/regression-baseline.md)
 
 Input: a free-form request, or a work item (issue, task, user story, or ticket) from any tracker.
-Standalone: no tracker, project config, or other skill is required.
+Standalone: no tracker, project config, or other skill's workflow is required. It reuses shared rule files under `../handle-task/`, which the catalog installs together.
 
 ```
 INTAKE → CLARIFY → BRIEF ✓ → DESIGN ✓ → BASELINE → IMPLEMENT → VERIFY → INDEPENDENT CHECK → REPORT
@@ -43,7 +43,7 @@ INTAKE → CLARIFY → BRIEF ✓ → DESIGN ✓ → BASELINE → IMPLEMENT → V
 
 ## Size
 
-Propose a size at Intake; the user confirms it at BRIEF ✓. Size up when evidence changes and say so. Never size down without the user's yes.
+Propose a size at Intake; the user confirms it at the first approval. Size up when evidence changes and say so. Never size down without the user's yes.
 
 | Size | Signals | Flow |
 | ---- | ------- | ---- |
@@ -63,16 +63,4 @@ Small never skips the test, the baseline, or verification.
 | Implement, Verify | [workflow.md](workflow.md#phase-4-implement) Phases 4–5, [regression-baseline.md](references/regression-baseline.md) §3–4 |
 | Independent check, Report | [workflow.md](workflow.md#phase-6-independent-check) Phases 6–7 |
 
-Linked rule files under `../handle-task/` are shared engineering references. Where they say *ticket*, *spec*, or *plan*, read **this run's brief and design**; skip steps about trackers, task memory, or PRs.
-
-## Anti-patterns
-
-| Mistake | Fix |
-| ------- | --- |
-| Inventing a goal, criterion, rule, or edge-case behavior | Ask; mark drafted rows `proposed` until confirmed |
-| Asking what the repo already answers | Read code, tests, and config first |
-| A wall of questions, or a drip of single questions | One numbered batch, highest impact first |
-| Inventing a ticket key for a free-form request | Use a slug |
-| Code before DESIGN ✓, or past an unapproved design change | [Deviation stop](workflow.md#phase-4-implement) |
-| Editing a test to make it pass | [regression-baseline.md §3](references/regression-baseline.md#3-when-an-existing-test-fails) |
-| "Tests pass" as the only proof | Traceability + regression comparison + break-it + independent check |
+Linked rule files under `../handle-task/` are shared engineering references. Where they say *ticket*, *spec*, or *plan*, read **this run's brief and design**; skip steps about trackers, task memory, or PRs. Commits follow this run's [working-tree](workflow.md#phase-2-design) answer.
