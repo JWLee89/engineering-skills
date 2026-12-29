@@ -61,5 +61,5 @@ One file per run: `.software-eng/<slug>.md` ([workflow.md Phase 0](../workflow.m
 | Command | Exit | Pass / fail / skip | Failing ids |
 | ------- | ---- | ------------------ | ----------- |
 
-**Uncovered paths (→ slice 1):** <path — break-it result>
+**Uncovered paths (→ slice 1):** <path — break-it result — characterization test id — pass at base: command, exit>
 ```

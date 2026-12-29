@@ -152,6 +152,6 @@ Post in chat and append to the work file:
 Next: stop here, commit, or open a PR?
 ```
 
-Commit only when asked, following the repo's convention (`git log`). For a PR, the user may run `/pull-request` (the approved work file is the spec and plan); for a deeper PR review, `/code-review`.
+Commit only when asked, following the repo's convention (`git log`). For a PR, the user may run `/pull-request`; the work file is not committed, so paste the brief's acceptance rows into the PR body and omit the issue line when there is no work item. For a deeper PR review, `/code-review`.
 
-**Resume:** re-read the work file; present the last unapproved gate again. Keep the saved **Baseline**; this run's own commits never trigger a new one. Repeat Phase 3 only when the base SHA is no longer an ancestor of HEAD (rebase or upstream change).
+**Resume:** re-read the work file; present the last unapproved gate again. Keep the saved **Baseline**; this run's own commits never trigger a new one. If the saved Base SHA is no longer an ancestor of HEAD (history rewritten), stop and tell the user; re-baseline only in a scratch worktree at the new base (`git merge-base HEAD <base branch>`), never at HEAD.
