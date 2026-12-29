@@ -147,8 +147,11 @@ Do **not** proceed until the user gives **explicit confirmation** (e.g. "approve
 **Do not treat as approval:** silence, implied consent, or the agent continuing because
 the task "seems obvious". If the user requests changes, revise the spec and re-prompt.
 
-On approval → proceed to [plan-and-tasks.md](plan-and-tasks.md) (strain decision **Refactor first**: pause
-until the prerequisite merges — [architecture strain](design-tradeoffs.md#architecture-strain-pre-code)).
+On approval → create each ticket marked `to create on approval` as a standalone ticket (**Create
+ticket**, plus **Link issues** for a **Blocks** link — [adapter matrix](issue-tracker-adapters.md#adapter-matrix);
+never a sub-task) and write its key into the spec. Then proceed to [plan-and-tasks.md](plan-and-tasks.md)
+(strain decision **Refactor first**: pause until the prerequisite merges —
+[architecture strain](design-tradeoffs.md#architecture-strain-pre-code)).
 
 ______________________________________________________________________
 

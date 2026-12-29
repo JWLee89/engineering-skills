@@ -46,7 +46,7 @@ parallel implementation. Name new abstractions in the plan with rationale
 
 - Link back to approved spec path
 - Verified findings from codebase (not assumptions from the tracker alone)
-- Architecture decisions table (choices with rationale; rationale cites the spec's user-ranked priorities when recorded; for each change the ticket, decision log, or user names as likely, the existing or spec-approved seam, config key, or named constant that isolates it — no new abstraction for unconfirmed change, per the [extraction rule](simplification.md#extraction-rule); when none fits, **Fit** is strained — return to Specify)
+- Architecture decisions table (choices with rationale; rationale cites the spec's user-ranked priorities when recorded; for each change the ticket, decision log, or user names as likely, where it is isolated: an existing or spec-approved seam, or a config key or named constant (new ones allowed) — no new abstraction for unconfirmed change, per the [extraction rule](simplification.md#extraction-rule); when none of these can isolate it, **Fit** is strained — return to Specify)
 - Implementation order (numbered phases)
 - Expected files changed
 - Verification checkpoints with real commands ([verification.md](verification.md))

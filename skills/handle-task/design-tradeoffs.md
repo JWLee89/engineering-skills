@@ -86,10 +86,9 @@ Use when the spec **Fit** line says `strained`. Decide in Specify; spec approval
 
    Drop an option only with a one-line reason (e.g. fix exceeds [size limits](pr-splitting.md#size-heuristics)).
 3. **Choose** the option that best serves the top-ranked priority. Name the lower priority it costs.
-4. **Record** the decision in the spec. Where a ticket key is needed, write `to create on approval`;
-   after spec approval, create the ticket ([tracker operations](pr-splitting.md#tracker-operations))
-   and write its key into the spec before planning. Copy the decision to `memory.decisions` (when
-   configured) after plan approval.
+4. **Record** the decision in the spec. Where a ticket key is needed, write `to create on approval`
+   (tickets are created on [spec approval](specify.md#3-block-until-explicit-approval)). Copy the
+   decision to `memory.decisions` (when configured) after plan approval.
    - **Seam only**, **Raise only:** follow-up ticket.
    - **Refactor first:** prerequisite ticket linked with **Blocks** to this one. This ticket keeps its
      own scope and branch; pause after spec approval and resume planning after the prerequisite merges.
@@ -98,8 +97,9 @@ Use when the spec **Fit** line says `strained`. Decide in Specify; spec approval
 
 **Found during Implement:** stop and run steps 1–4. Update the spec's strain lines, the plan's
 Architecture decisions row, and the todo slices; re-run the
-[plan approval gate](plan-and-tasks.md#plan-approval-gate-hard-stop) and copy the decision to
-`memory.decisions` on that approval. **Refactor first:** keep this branch unmerged and rebase it
+[plan approval gate](plan-and-tasks.md#plan-approval-gate-hard-stop) and include the priorities,
+tradeoff table, and chosen option in its summary. On that approval, create any `to create on approval`
+ticket as on spec approval, and copy the decision to `memory.decisions`. **Refactor first:** keep this branch unmerged and rebase it
 after the prerequisite merges.
 
 ## Common tensions (quick reference)
