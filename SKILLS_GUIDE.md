@@ -11,6 +11,7 @@ Quick reference for agents and humans. **Install:** [README.md](README.md) · **
 | Skill | Invoke | Folder | Purpose |
 | ----- | ------ | ------ | ------- |
 | Handle task | `/handle-task` | [skills/handle-task/](skills/handle-task/) | Ticket → spec → plan → implement → verify → PR |
+| Software engineering | `/software-eng` | [skills/software-eng/](skills/software-eng/) | Your request or a work item → clarified brief → approved design → tested, verified change (standalone; PR optional) |
 | Pull request | `/pull-request` | [skills/pull-request/](skills/pull-request/) | Draft PR, CI, conflicts, ready gate |
 | Review ticket | `/review-ticket` | [skills/review-ticket/](skills/review-ticket/) | Five-point ticket quality gate (incl. verification plan rigor) |
 | Create ticket | `/create-ticket` | [skills/create-ticket/](skills/create-ticket/) | Draft + create tracker issues |
@@ -28,6 +29,9 @@ Need to ship a tracker issue?
   └─ Yes → /handle-task (full gates)
        └─ No ticket yet? → /create-ticket → /review-ticket → /handle-task
 
+Engineering change from your own requirements, or a work item you only want implemented?
+  └─ /software-eng (no tracker, config, or PR needed)
+
 Only opening or fixing a PR?
   └─ /pull-request
 
@@ -38,7 +42,7 @@ PR exists and needs deep review?
   └─ /code-review (mandatory handle-task Phase 9b before gh pr ready)
 
 Trivial one-file fix, no tracker?
-  └─ Skip full handle-task; optional light self-review
+  └─ /software-eng (small size), or skip the flow with a light self-review
 
 Add or change a catalog skill?
   └─ /update-skills (intent approval before edits)
