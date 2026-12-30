@@ -25,6 +25,7 @@
 #   /review-ticket      → skills/review-ticket/
 #   /code-review        → skills/code-review/
 #   /update-skills      → skills/update-skills/
+#   /software-eng       → skills/software-eng/
 #
 # Environment:
 #   SKILLS_ROOT  Override repo root (default: parent of scripts/)
@@ -41,7 +42,7 @@ DO_INSTALL_HOOK=false
 DO_REMOVE_HOOK=false
 QUIET=false
 
-SKILL_NAMES=(handle-task pull-request create-ticket review-ticket code-review update-skills)
+SKILL_NAMES=(handle-task pull-request create-ticket review-ticket code-review update-skills software-eng)
 LEGACY_SKILLS=(
   modelops modelops-workflow modelops-skill handle-task-workflow create-jira-ticket
   make-pull-request
@@ -109,6 +110,7 @@ CREATE_TICKET_DIR="${SKILLS_ROOT}/skills/create-ticket"
 REVIEW_TICKET_DIR="${SKILLS_ROOT}/skills/review-ticket"
 CODE_REVIEW_DIR="${SKILLS_ROOT}/skills/code-review"
 UPDATE_SKILLS_DIR="${SKILLS_ROOT}/skills/update-skills"
+SOFTWARE_ENG_DIR="${SKILLS_ROOT}/skills/software-eng"
 MANIFEST="${HOME}/.config/handle-task-skills/source"
 HOOK_MARKER="# handle-task-skills-sync (managed by install-skills.sh)"
 HOOK_SCRIPT="${SKILLS_ROOT}/scripts/sync-skills-hook.sh"
@@ -139,6 +141,7 @@ skill_source_dir() {
     review-ticket) printf '%s\n' "${REVIEW_TICKET_DIR}" ;;
     code-review) printf '%s\n' "${CODE_REVIEW_DIR}" ;;
     update-skills) printf '%s\n' "${UPDATE_SKILLS_DIR}" ;;
+    software-eng) printf '%s\n' "${SOFTWARE_ENG_DIR}" ;;
     *)
       echo "error: unknown skill: $1" >&2
       exit 1
@@ -169,6 +172,7 @@ write_manifest() {
     echo "review_ticket_dir=${REVIEW_TICKET_DIR}"
     echo "code_review_dir=${CODE_REVIEW_DIR}"
     echo "update_skills_dir=${UPDATE_SKILLS_DIR}"
+    echo "software_eng_dir=${SOFTWARE_ENG_DIR}"
     echo "install_cursor=${INSTALL_CURSOR}"
     echo "install_claude=${INSTALL_CLAUDE}"
     echo "updated_at=$(date -u +"%Y-%m-%dT%H:%M:%SZ")"
@@ -329,6 +333,7 @@ if [[ "${DO_REMOVE}" == true ]]; then
     remove_one "${target_dir}" review-ticket
     remove_one "${target_dir}" code-review
     remove_one "${target_dir}" update-skills
+    remove_one "${target_dir}" software-eng
     remove_legacy "${target_dir}"
   done
   if [[ -f "${MANIFEST}" && "${SCOPE}" == "global" ]]; then
@@ -345,6 +350,7 @@ else
     link_one "${target_dir}" review-ticket "${REVIEW_TICKET_DIR}"
     link_one "${target_dir}" code-review "${CODE_REVIEW_DIR}"
     link_one "${target_dir}" update-skills "${UPDATE_SKILLS_DIR}"
+    link_one "${target_dir}" software-eng "${SOFTWARE_ENG_DIR}"
   done
   write_manifest
   log
@@ -361,6 +367,7 @@ else
   log "  /review-ticket       — quality gate, backfill, scope check"
   log "  /code-review         — deep PR review (draft before post)"
   log "  /update-skills       — catalog changes, rubrics, installer updates"
+  log "  /software-eng        — request → brief → design → tested, verified change"
   log
   log "Per repo: copy skills/handle-task/examples/generic.project.yaml → .handle-task/project.yaml"
   log "Auto-sync on commit:  ./scripts/install-skills.sh --install-hook"
