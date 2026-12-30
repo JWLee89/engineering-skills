@@ -28,7 +28,7 @@ Symlinks into:
 - `~/.cursor/skills/` (Cursor)
 - `~/.claude/skills/` (Claude Code)
 
-Reload Cursor after install. Restart Claude Code if `/handle-task` does not appear.
+Reload Cursor after install. Restart Claude Code if `/handle-task` or `/software-eng` does not appear.
 
 ### 2. Configure a target repository
 
@@ -51,6 +51,14 @@ Then, when implementation is verified locally:
 ```
 /pull-request
 ```
+
+### 4. Or engineer a change from your own requirements
+
+```
+/software-eng add retry with backoff to the upload client
+```
+
+No ticket or project config needed; a work-item key, URL, or pasted text also works.
 
 ## Layout
 

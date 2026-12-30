@@ -14,9 +14,9 @@
 
 ## Architecture decisions
 
-| Decision | Choice | Rationale |
-|----------|--------|-----------|
-| ... | ... | ... |
+| Decision | Choice | Rationale | Likely to change → isolated at |
+|----------|--------|-----------|--------------------------------|
+| ... | ... | ... | <likely change → where isolated ([rule](../../plan-and-tasks.md#plan-must-include)); `—` if none> |
 
 ## Implementation order
 
